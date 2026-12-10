@@ -14,12 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav__toggle` `.menu__close`
-  - `section-script:booth`: `.bo-form` `.bo-msg` `.bo-ok` `.bo-empty`
-  - `scene-script:sessions`: `.ss-list` `.ss-row` `.ss-day` `.ss-time` `.m-badge` `.ss-head` `.ss-foot`
-  - `scene-script:seasons`: `.se-track` `.se-viewport`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Spinway` is 7.
 - The wordmark in the footer takes its size from style="--len:7", the number of characters of "Spinway"; update it with the new name. The nav and menu wordmarks and the map label are plain text.
 - The lessons grid has four columns and each step carries style="--ls-n:N" (1 to 4) for its stepped height: keep four steps or change the grid and the numbers together. The five session rows are measured by scene-script:sessions, so keep each row's day, time and price elements.
@@ -38,7 +33,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Join the next course button in the lessons section: now #contact; owner's target: your lesson sign-up page or form.
 - Phone and email links in the Call or write block: now a tel link and a mailto link with placeholder details; owner's target: your real phone number and email address.
 - Send to the booth button (record request form): now nothing is sent: a script shows a thank-you line on the page; owner's target: a form endpoint (Formspree, Netlify Forms or your own) or remove the form.
-- The form in `#booth` (fields `request`) sends nothing; `section-script:booth` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#booth` (fields `request`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Spinway Roller Rink (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (16, Unsplash: opening 2, floor 1, lessons 1, skates 2, seasons 8, parties 1, booth 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

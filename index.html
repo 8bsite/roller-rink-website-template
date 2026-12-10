@@ -101,6 +101,11 @@ button, input { font: inherit; color: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 </style>
+<style data-8b-part="8b-style">
+@property --i { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --n { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer base { [data-8b-items] > * { --i: calc(sibling-index() - 1); --n: sibling-count(); } }
+</style>
 <style data-8b-part="system">
 @layer atoms {
 .m-text { font-family: var(--font-2); font-size: 1.0625rem; font-weight: 400; line-height: 1.6; letter-spacing: 0; text-transform: none; font-style: normal; }
@@ -164,8 +169,8 @@ button, input { font: inherit; color: inherit; }
 <style data-8b-part="section:nav">
 @layer sections {
 #nav { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: 28px; padding: 14px var(--space-1); color: var(--color-3); transition: transform .45s cubic-bezier(.3,.6,.3,1), background-color .35s ease; }
-#nav.is-solid { background-color: var(--color-7); }
-#nav.is-hidden { transform: translateY(-110%); }
+:root #nav:where(#nav:has(> .nav-mark-1):has(> .nav-mark-1.is-in)) { background-color: var(--color-7); }
+:root #nav:where(#nav[data-8b-hidden]) { transform: translateY(-110%); }
 #nav .nav__logo { display: inline-flex; align-items: center; gap: 12px; margin-right: auto; text-decoration: none; }
 #nav .nav__mark { display: block; width: 34px; height: 26px; transform: skewX(-30deg); }
 #nav .nav__name { font-family: var(--font-1); font-size: 1.5rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
@@ -183,6 +188,10 @@ button, input { font: inherit; color: inherit; }
 #nav .menu__links .m-link-2 { font-family: var(--font-1); font-size: 2.6rem; font-weight: 800; letter-spacing: -0.02em; }
 #nav .menu__links li:nth-child(1) a { color: var(--color-4); }
 }
+@layer sections {
+#nav #menu[popover]:not(:popover-open) { display: none; }
+}
+@layer base { #nav :where(#menu[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
 </style>
 <style data-8b-part="section:opening">
 @layer sections {
@@ -229,22 +238,13 @@ button, input { font: inherit; color: inherit; }
 @media (max-width: 899px) and (max-aspect-ratio: 1/1) {
   #opening .op-screen--1 .m-text-2 { font-size: clamp(2.6rem, 12.4vw, 4.2rem); }
 }
-@media (prefers-reduced-motion: no-preference) {
-  #opening .op-in { animation: op-in 1s cubic-bezier(.16,.7,.22,1) backwards; }
-  #opening .op-in--2 { animation-delay: .07s; }
-  #opening .op-in--3 { animation-delay: .14s; }
-  #opening .op-in--4 { animation-delay: .2s; }
-  #opening .op-copy { animation: op-copy .8s cubic-bezier(.16,.7,.22,1) backwards; }
-  #opening .op-streak { animation: op-streak 2.4s linear infinite; }
-  #opening.is-off .op-streak { animation-play-state: paused; }
-}
-@keyframes op-in { from { transform: translate(var(--op-sx), var(--op-sy)); } }
-@keyframes op-copy { from { transform: translateY(18px); } }
 #opening .op-text .op-actions { margin-top: 4px; }
 @media (max-width: 899px) {
   #opening .op-screen--2 { align-content: start; padding-top: 92px; row-gap: 36px; }
   #opening .op-text { gap: 18px; }
 }
+@keyframes op-in { from { transform: translate(var(--op-sx), var(--op-sy)); } }
+@keyframes op-copy { from { transform: translateY(18px); } }
 @keyframes op-streak { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 82% { opacity: 1; } 100% { transform: translate(var(--op-dx), var(--op-dy)); opacity: 0; } }
 }
 </style>
@@ -460,167 +460,182 @@ button, input { font: inherit; color: inherit; }
 #footer .ft-small { margin-top: 36px; color: color-mix(in srgb, var(--color-3) 82%, transparent); font-size: 0.9375rem; }
 }
 </style>
-<style data-8b-part="motion">
+<style data-8b-part="motion" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-power3-inout: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.0019, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0457, 0.0648, 0.0892, 0.1201, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9543, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9998, 1, 1, 1); }
-[data-8b-live] [data-8b-motion~="drift"] { view-timeline: --motion-drift block; view-timeline-inset: 0; }
-[data-8b-live] [data-8b-motion~="drift"] img { animation-name: motion-drift-img-translate; animation-timeline: --motion-drift; animation-range: cover 0% cover 100%; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-[data-8b-live] [data-8b-motion~="stripes"] { animation-name: motion-stripes-scale; animation-duration: 1.1s; animation-delay: 0s; animation-timing-function: var(--ease-power3-inout); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="stripes"].is-in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="slant"] { animation-name: motion-slant; animation-duration: .9s; animation-delay: calc(mod(var(--i, 0), 4) * .07s); animation-timing-function: linear(0, 0.0963, 0.1855, 0.2679, 0.3439, 0.4138, 0.478, 0.5367, 0.5904, 0.6392, 0.6836, 0.7237, 0.7599, 0.7924, 0.8215, 0.8474, 0.8704, 0.8907, 0.9085, 0.924, 0.9375, 0.9491, 0.959, 0.9674, 0.9744, 0.9802, 0.985, 0.9888, 0.9919, 0.9943, 0.9961, 0.9974, 0.9984, 0.9991, 0.9995, 0.9998, 0.9999, 1, 1, 1, 1); animation-fill-mode: both; animation-play-state: paused; }
-[data-8b-live] [data-8b-motion~="slant"].is-in { animation-play-state: running; }
-@keyframes motion-drift-img-translate { 0% { translate: -1.6% 3.464%; } 100% { translate: 1.6% -3.464%; } }
+html { --ease-power3-inout: linear(0, 0.002 12.5%, 0.0058 16.4%, 0.0123 19.8%, 0.0228 23.1%, 0.0371 26.1%, 0.0558 28.9%, 0.0788 31.5%, 0.0949 33%, 0.112 34.4%, 0.1314 35.8%, 0.1516 37.1%, 0.1739 38.4%, 0.1987 39.7%, 0.2239 40.9%, 0.2513 42.1%, 0.2812 43.3%, 0.3109 44.4%, 0.3429 45.5%, 0.3773 46.6%, 0.4426 48.5%, 0.5426 51.1%, 0.5927 52.5%, 0.648 54.2%, 0.7002 56%, 0.729 57.1%, 0.7558 58.2%, 0.8033 60.4%, 0.8451 62.7%, 0.8827 65.2%, 0.9004 66.6%, 0.9172 68.1%, 0.9317 69.6%, 0.945 71.2%, 0.9662 74.5%, 0.9816 78.1%, 0.9912 81.8%, 0.9971 86.2%, 0.9995 91.3%, 1); }
+[data-8b-motion~="drift"] { view-timeline: --motion-drift block; view-timeline-inset: 0; }
+[data-8b-motion~="drift"] img { animation-name: motion-drift-img-translate; animation-timeline: --motion-drift; animation-range: cover 0% cover 100%; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-8b-motion~="stripes"] { animation-name: motion-stripes-scale; animation-duration: 1.1s; animation-delay: 0s; animation-timing-function: var(--ease-power3-inout); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="stripes"].is-in { animation-play-state: running; }
+[data-8b-motion~="slant"] { animation-name: motion-slant; animation-duration: .9s; animation-delay: calc(mod(var(--i, 0), 4) * .07s); animation-timing-function: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1); animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="slant"].is-in { animation-play-state: running; }
 @keyframes motion-slant { 0% { translate: -40px 69.282px; } 100% { translate: 0px 0px; } }
+@keyframes motion-drift-img-translate { 0% { translate: -1.6% 3.464%; } 100% { translate: 1.6% -3.464%; } }
 @keyframes motion-stripes-scale { 0% { scale: 0 1; } 100% { scale: 1; } }
+[data-8b-motion~="mark"] { display: block; position: absolute; inset-inline-start: 0; width: 0; height: 0; pointer-events: none; }
+}
 }
 </style>
-<style data-8b-part="scene:opening">
-@layer scenes {
-[data-8b-live] #opening .op-photo { --op-sx: -60px; --op-sy: 104px; animation: op-in 1.1s cubic-bezier(.16, .7, .22, 1) .1s backwards; }
-[data-8b-live] #opening .op-photo--b { animation-delay: .18s; }
-[data-8b-live] #opening .op-text > * { animation: op-copy .8s cubic-bezier(.16, .7, .22, 1) backwards; }
-[data-8b-live] #opening .op-text > :nth-child(2) { animation-delay: .06s; }
-[data-8b-live] #opening .op-text > :nth-child(3) { animation-delay: .12s; }
-[data-8b-live] #opening .op-text > :nth-child(4) { animation-delay: .18s; }
-[data-8b-live] #opening .op-text > :nth-child(5) { animation-delay: .24s; }
-}
-</style>
-<style data-8b-part="scene:sessions">
+<style data-8b-part="scene:sessions" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
 @media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
   @media (min-width: 900px) {
-  [data-8b-live] #sessions { height: 210svh; }
+  #sessions { height: 210svh; }
 }
   @media (min-width: 900px) {
-  [data-8b-live] #sessions .ss-stage { position: sticky; top: 0; min-height: 100svh; padding: 88px 0 40px; }
+  #sessions .ss-stage { position: sticky; top: 0; min-height: 100svh; padding: 88px 0 40px; }
 }
 }
 }
 @layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #sessions .ss-list { animation-name: sessions-list-rotate, sessions-list-scale; animation-timeline: --sessions-t1; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
-[data-8b-live] #sessions .ss-list > li { animation-name: sessions-row-y, sessions-row-clip; animation-timeline: --sessions-t1; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
-[data-8b-live] #sessions .ss-list > li > .ss-what { animation-name: sessions-what-opacity; animation-timeline: --sessions-t1; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; }
-@keyframes sessions-list-rotate { 0% { rotate: -58deg; } 100% { rotate: 0deg; } }
-@keyframes sessions-list-scale { 0% { scale: var(--sessions-fit, 1); } 100% { scale: 1; } }
-@keyframes sessions-row-y { 0% { translate: 0px var(--sessions-y, 0px); } 100% { translate: 0px 0px; } }
-@keyframes sessions-row-clip { 0% { clip-path: inset(var(--sessions-top, 0px) 0px var(--sessions-bottom, 0px)); } 100% { clip-path: inset(0px); } }
-@keyframes sessions-what-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#sessions .ss-list { --sessions-fit: 1; animation-name: sessions-ol-ss-list-band; animation-timeline: --sessions-t1; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
+#sessions .ss-list > li { animation-name: sessions-li-ss-row-open; animation-timeline: --sessions-t1; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
+#sessions .ss-list > li > .ss-what { animation-name: sessions-div-ss-what-opacity; animation-timeline: --sessions-t1; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; }
+@keyframes sessions-ol-ss-list-band { 0% { rotate: -58deg; scale: var(--sessions-fit); } 100% { rotate: 0deg; scale: 1; } }
+@keyframes sessions-li-ss-row-open { 0% { translate: 0px var(--sessions-y0); clip-path: var(--sessions-clip0); } 100% { translate: 0px 0px; clip-path: inset(0px); } }
+@keyframes sessions-div-ss-what-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
 @media (min-width: 900px) {
-  [data-8b-live] #sessions { view-timeline: --sessions-t1 block; view-timeline-inset: 0; }
-  [data-8b-live] #sessions .ss-list { animation-range: cover 100vh cover calc(53.9216% - 7.8431vh); }
-  [data-8b-live] #sessions .ss-list > li { animation-range: cover calc(29.4118% + 3.9215% * var(--i) + 41.1765vh - 7.8432vh * var(--i)) cover calc(78.4314% + 3.9215% * var(--i) - 56.8627vh - 7.8432vh * var(--i)); }
-  [data-8b-live] #sessions .ss-list > li > .ss-what { animation-range: cover calc(49.0196% + 3.9216% * var(--i) + 1.9608vh - 7.8432vh * var(--i)) cover calc(72.549% + 3.9216% * var(--i) - 45.098vh - 7.8432vh * var(--i)); }
+  #sessions { view-timeline: --sessions-t1 block; view-timeline-inset: 0; }
+  #sessions .ss-list { --sessions-fit: clamp(0.4, max(0.64 + (100vw - 900px) / 1250px, min(0.68 + (100vw - 950px) / 312.5px, 0.9 + (100vw - 1024px) / 769.2px)) + (100vh - 768px) / 10000px, 1); animation-range: cover 100vh cover calc(53.9216% - 7.8431vh); }
+  #sessions .ss-list > li { --sessions-d: calc(100% - max(44px, clamp(1.5rem, 2.2vw, 2rem) * 1.05 + 12px)); --sessions-y0: calc(((var(--n) - 1) / 2 - var(--i)) * var(--sessions-d)); --sessions-clip0: inset(calc(var(--sessions-d) / 2) 0px); animation-range: cover calc(29.4118% + 3.9215% * var(--i) + 41.1765vh - 7.8432vh * var(--i)) cover calc(78.4314% + 3.9215% * var(--i) - 56.8627vh - 7.8432vh * var(--i)); }
+  #sessions .ss-list > li > .ss-what { animation-range: cover calc(49.0196% + 3.9216% * var(--i) + 1.9608vh - 7.8432vh * var(--i)) cover calc(72.549% + 3.9216% * var(--i) - 45.098vh - 7.8432vh * var(--i)); }
 }
 @media (max-width: 899px) {
-  [data-8b-live] #sessions .ss-list { view-timeline: --sessions-t1 block; view-timeline-inset: 0; animation-range: cover 8vh cover 48.1042vh; }
-  [data-8b-live] #sessions .ss-list > li { animation-range: cover calc(29.875vh + 2.9167vh * var(--i)) cover calc(66.3333vh + 2.9167vh * var(--i)); }
-  [data-8b-live] #sessions .ss-list > li > .ss-what { animation-range: cover calc(44.4583vh + 2.9167vh * var(--i)) cover calc(61.9583vh + 2.9167vh * var(--i)); }
+  #sessions .ss-list { --sessions-fit: clamp(0.64, 400px / 100vw + 0.17 + (100vh - 812px) / 10000px, 1); view-timeline: --sessions-t1 block; view-timeline-inset: 0; animation-range: cover 8vh cover 48.1042vh; }
+  #sessions .ss-list > li { --sessions-d: calc(100% - 44px); --sessions-y0: calc(((var(--n) - 1) / 2 - var(--i)) * var(--sessions-d) + var(--sessions-d) / 2 - 8px); --sessions-clip0: inset(8px 0px calc(100% - 52px)); animation-range: cover calc(29.875vh + 2.9167vh * var(--i)) cover calc(66.3333vh + 2.9167vh * var(--i)); }
+  #sessions .ss-list > li > .ss-what { animation-range: cover calc(44.4583vh + 2.9167vh * var(--i)) cover calc(61.9583vh + 2.9167vh * var(--i)); }
+}
 }
 }
 </style>
-<style data-8b-part="scene:lessons">
+<style data-8b-part="scene:lessons" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #lessons .ls-steps { view-timeline: --lessons-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #lessons .ls-steps > li { animation-timeline: --lessons-t1; animation-fill-mode: both; transform: none; }
+#lessons .ls-steps { view-timeline: --lessons-t1 block; view-timeline-inset: 0; }
+#lessons .ls-steps > li { animation-timeline: --lessons-t1; animation-fill-mode: both; transform: none; }
 @keyframes lessons-li-ls-step-translate { 0% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); } 100% { translate: 0px 0px; } }
 @keyframes lessons-li-ls-step-translate-2 { 0% { translate: -26px 0px; } 100% { translate: 0px 0px; } }
 @keyframes lessons-li-ls-step-translate-3 { 0% { translate: -52px 0px; } 100% { translate: 0px 0px; } }
 @keyframes lessons-li-ls-step-translate-4 { 0% { translate: -78px 0px; } 100% { translate: 0px 0px; } }
 @media (min-width: 900px) {
-  [data-8b-live] #lessons .ls-steps > li { animation-name: lessons-li-ls-step-translate; animation-range: cover calc(5vh - 12.8298vh * var(--i) + 19.1489% * var(--i)) cover calc(42.5532% + 19.1489% * var(--i) - 23.5106vh - 12.8298vh * var(--i)); animation-timing-function: linear; }
+  #lessons .ls-steps > li { animation-name: lessons-li-ls-step-translate; animation-range: cover calc(5vh - 12.8298vh * var(--i) + 19.1489% * var(--i)) cover calc(42.5532% + 19.1489% * var(--i) - 23.5106vh - 12.8298vh * var(--i)); animation-timing-function: linear; }
 }
 @media (max-width: 899px) {
-  [data-8b-live] #lessons .ls-steps > li { animation-range: cover calc(10vh - 12.4468vh * var(--i) + 19.1489% * var(--i)) cover calc(42.5532% + 19.1489% * var(--i) - 17.6596vh - 12.4468vh * var(--i)); }
-  [data-8b-live] #lessons .m-surface { animation-name: lessons-li-ls-step-translate; animation-timing-function: linear; }
-  [data-8b-live] #lessons .m-surface-2, [data-8b-live] #lessons .m-surface-3, [data-8b-live] #lessons .m-surface-5 { animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
-  [data-8b-live] #lessons .m-surface-2 { animation-name: lessons-li-ls-step-translate-2; }
-  [data-8b-live] #lessons .m-surface-3 { animation-name: lessons-li-ls-step-translate-3; }
-  [data-8b-live] #lessons .m-surface-5 { animation-name: lessons-li-ls-step-translate-4; }
+  #lessons .ls-steps > li { animation-range: cover calc(10vh - 12.4468vh * var(--i) + 19.1489% * var(--i)) cover calc(42.5532% + 19.1489% * var(--i) - 17.6596vh - 12.4468vh * var(--i)); }
+  #lessons .m-surface { animation-name: lessons-li-ls-step-translate; animation-timing-function: linear; }
+  #lessons .m-surface-2, #lessons .m-surface-3, #lessons .m-surface-5 { animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+  #lessons .m-surface-2 { animation-name: lessons-li-ls-step-translate-2; }
+  #lessons .m-surface-3 { animation-name: lessons-li-ls-step-translate-3; }
+  #lessons .m-surface-5 { animation-name: lessons-li-ls-step-translate-4; }
+}
 }
 }
 </style>
-<style data-8b-part="scene:seasons">
+<style data-8b-part="scene:seasons" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-@media (prefers-reduced-motion: no-preference) {
-  [data-8b-live] #seasons { height: calc(100svh + var(--se-run, 0px)); }
-  [data-8b-live] #seasons .se-stage { position: sticky; top: 0; height: 100svh; min-height: 0; padding: clamp(84px, 12vh, 120px) 0 clamp(28px, 6vh, 64px); align-content: center; }
-  [data-8b-live] #seasons .se-viewport { overflow: visible; }
-  [data-8b-live] #seasons .se-track { display: flex; width: max-content; gap: clamp(40px, 5vw, 72px); padding-top: 34px; align-items: start; }
-  [data-8b-live] #seasons .se-item { width: clamp(260px, 28vw, 400px); }
-  [data-8b-live] #seasons .se-item--wide { width: clamp(300px, 38vw, 540px); }
-  [data-8b-live] #seasons .se-year { font-size: clamp(3.25rem, 7vw, 6.5rem); }
-  [data-8b-live] #seasons .se-band { display: block; position: absolute; left: 0; right: -40vw; top: 0; }
-}
+  #seasons { height: calc(100svh + var(--se-run, 0px)); }
+  #seasons .se-stage { position: sticky; top: 0; height: 100svh; min-height: 0; padding: clamp(84px, 12vh, 120px) 0 clamp(28px, 6vh, 64px); align-content: center; }
+  #seasons .se-viewport { overflow: visible; }
+  #seasons .se-track { display: flex; width: max-content; gap: clamp(40px, 5vw, 72px); padding-top: 34px; align-items: start; }
+  #seasons .se-item { width: clamp(260px, 28vw, 400px); }
+  #seasons .se-item--wide { width: clamp(300px, 38vw, 540px); }
+  #seasons .se-year { font-size: clamp(3.25rem, 7vw, 6.5rem); }
+  #seasons .se-band { display: block; position: absolute; left: 0; right: -40vw; top: 0; }
 @media (prefers-reduced-motion: no-preference) and (max-height: 760px) {
-  [data-8b-live] #seasons .se-photo { max-height: 30vh; }
+  #seasons .se-photo { max-height: 30vh; }
 }
 }
 @layer scenes {
-[data-8b-live] #seasons { view-timeline: --seasons-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #seasons .se-track { animation-name: seasons-ol-se-track-translate; animation-timeline: --seasons-t1; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-@keyframes seasons-ol-se-track-translate { 0% { translate: 0px 0px; } 100% { translate: calc(var(--se-run, 0px) * -1) 0px; } }
+#seasons { --se-run: max(0px, var(--se-track-w, 0px) - var(--se-viewport-cw, 0px) + 2 * var(--space-1)); }
+#seasons .se-viewport { container-type: inline-size; }
+#seasons { view-timeline: --seasons-t1 block; view-timeline-inset: 0; }
+#seasons .se-track { animation-name: seasons-ol-se-track-translate; animation-timeline: --seasons-t1; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+@keyframes seasons-ol-se-track-translate { 0% { translate: 0px 0px; } 100% { translate: calc(100cqw - 100%) 0px; } }
+}
 }
 </style>
-<style data-8b-part="scene:booth">
+<style data-8b-part="scene:booth" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-@media (prefers-reduced-motion: no-preference) {
-  [data-8b-live] #booth .bo-crates { display: block; height: 260svh; }
-  [data-8b-live] #booth .bo-stage { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; perspective: 1400px; }
-  [data-8b-live] #booth .bo-stack { display: block; position: relative; width: min(100%, 31rem); aspect-ratio: 1; }
-  [data-8b-live] #booth .bo-sleeve { position: absolute; inset: 0; transform-origin: 50% 100%; backface-visibility: hidden; min-height: 0; }
-  [data-8b-live] #booth .bo-intro { position: sticky; top: 96px; }
-}
+  #booth .bo-crates { display: block; height: 260svh; }
+  #booth .bo-stage { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; perspective: 1400px; }
+  #booth .bo-stack { display: block; position: relative; width: min(100%, 31rem); aspect-ratio: 1; }
+  #booth .bo-sleeve { position: absolute; inset: 0; transform-origin: 50% 100%; backface-visibility: hidden; min-height: 0; }
+  #booth .bo-intro { position: sticky; top: 96px; }
 @media (prefers-reduced-motion: no-preference) and (max-width: 899px) {
-  [data-8b-live] #booth .bo-crates { height: 240svh; }
-  [data-8b-live] #booth .bo-intro { position: static; }
-  [data-8b-live] #booth .bo-stack { width: min(100%, 26rem); }
+  #booth .bo-crates { height: 240svh; }
+  #booth .bo-intro { position: static; }
+  #booth .bo-stack { width: min(100%, 26rem); }
 }
 }
 @layer scenes {
-[data-8b-live] #booth .bo-stack > li { z-index: calc(4 + var(--i) * -1); }
-[data-8b-live] #booth .bo-crates { view-timeline: --booth-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #booth .bo-stack > li { animation-timeline: --booth-t1; animation-fill-mode: both; transform: none; }
-[data-8b-live] #booth .m-surface { animation-name: booth-li-bo-sleeve-rotatex, booth-li-bo-sleeve-translate, booth-li-bo-sleeve-opacity; animation-range: cover 100vh cover calc(27.7778% + 44.4444vh), cover 100vh cover calc(27.7778% + 44.4444vh), cover calc(13.8889% + 72.2222vh) cover calc(26.3889% + 47.2222vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0), cubic-bezier(0.3333, 0, 0.6667, 0), cubic-bezier(0.3333, 0, 0.6667, 0.3333); }
-[data-8b-live] #booth .m-surface-2, [data-8b-live] #booth .m-surface-3 { animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1), linear, cubic-bezier(0.3333, 0, 0.6667, 0), cubic-bezier(0.3333, 0, 0.6667, 0.3333); }
-[data-8b-live] #booth .m-surface-2 { animation-name: booth-li-bo-sleeve-scale, booth-li-bo-sleeve-translate-2, booth-li-bo-sleeve-rotatex, booth-li-bo-sleeve-opacity; animation-range: cover 100vh cover calc(27.7778% + 44.4444vh), cover 100vh cover calc(55.5556% - 11.1111vh), cover calc(27.7778% + 44.4444vh) cover calc(55.5556% - 11.1111vh), cover calc(41.6667% + 16.6667vh) cover calc(54.1667% - 8.3333vh); }
-[data-8b-live] #booth .m-surface-3 { animation-name: booth-li-bo-sleeve-scale-2, booth-li-bo-sleeve-translate-3, booth-li-bo-sleeve-rotatex, booth-li-bo-sleeve-opacity; animation-range: cover calc(27.7778% + 44.4444vh) cover calc(55.5556% - 11.1111vh), cover calc(27.7778% + 44.4444vh) cover calc(83.3333% - 66.6667vh), cover calc(55.5556% - 11.1111vh) cover calc(83.3333% - 66.6667vh), cover calc(69.4444% - 38.8889vh) cover calc(81.9444% - 63.8889vh); }
-[data-8b-live] #booth .m-surface-5 { animation-name: booth-li-bo-sleeve-scale-2, booth-li-bo-sleeve-translate-4; animation-range: cover calc(55.5556% - 11.1111vh) cover calc(83.3333% - 66.6667vh); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+#booth .bo-stack > li { z-index: calc(4 + var(--i) * -1); }
+html { --ease-power1-inout: linear(0, 0.0019 3.1%, 0.0077 6.2%, 0.0173 9.3%, 0.0313 12.5%, 0.0487 15.6%, 0.0699 18.7%, 0.095 21.8%, 0.125 25%, 0.1602 28.3%, 0.201 31.7%, 0.2464 35.1%, 0.2964 38.5%, 0.3478 41.7%, 0.4032 44.9%, 0.4551 47.7%, 0.5713 53.7%, 0.6163 56.2%, 0.6589 58.7%, 0.7066 61.7%, 0.7508 64.7%, 0.7913 67.7%, 0.8295 70.8%, 0.8689 74.4%, 0.9041 78.1%, 0.933 81.7%, 0.9574 85.4%, 0.9758 89%, 0.9893 92.7%, 0.9973 96.3%, 1); }
+#booth .bo-crates { view-timeline: --booth-t1 block; view-timeline-inset: 0; }
+#booth .bo-stack > li { animation-timeline: --booth-t1; animation-fill-mode: both; transform: none; }
+#booth .m-surface { animation-name: booth-li-bo-sleeve-rotatex, booth-li-bo-sleeve-translate, booth-li-bo-sleeve-opacity; animation-range: cover 100vh cover calc(27.7778% + 44.4444vh), cover 100vh cover calc(27.7778% + 44.4444vh), cover calc(13.8889% + 72.2222vh) cover calc(26.3889% + 47.2222vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0), cubic-bezier(0.3333, 0, 0.6667, 0), cubic-bezier(0.3333, 0, 0.6667, 0.3333); }
+#booth .m-surface-2, #booth .m-surface-3 { animation-timing-function: var(--ease-power1-inout), linear, cubic-bezier(0.3333, 0, 0.6667, 0), cubic-bezier(0.3333, 0, 0.6667, 0.3333); }
+#booth .m-surface-2 { animation-name: booth-li-bo-sleeve-scale, booth-li-bo-sleeve-translate-2, booth-li-bo-sleeve-rotatex, booth-li-bo-sleeve-opacity; animation-range: cover 100vh cover calc(27.7778% + 44.4444vh), cover 100vh cover calc(55.5556% - 11.1111vh), cover calc(27.7778% + 44.4444vh) cover calc(55.5556% - 11.1111vh), cover calc(41.6667% + 16.6667vh) cover calc(54.1667% - 8.3333vh); }
+#booth .m-surface-3 { animation-name: booth-li-bo-sleeve-scale-2, booth-li-bo-sleeve-translate-3, booth-li-bo-sleeve-rotatex, booth-li-bo-sleeve-opacity; animation-range: cover calc(27.7778% + 44.4444vh) cover calc(55.5556% - 11.1111vh), cover calc(27.7778% + 44.4444vh) cover calc(83.3333% - 66.6667vh), cover calc(55.5556% - 11.1111vh) cover calc(83.3333% - 66.6667vh), cover calc(69.4444% - 38.8889vh) cover calc(81.9444% - 63.8889vh); }
+#booth .m-surface-5 { animation-name: booth-li-bo-sleeve-scale-2, booth-li-bo-sleeve-translate-4; animation-range: cover calc(55.5556% - 11.1111vh) cover calc(83.3333% - 66.6667vh); animation-timing-function: var(--ease-power1-inout); }
 @keyframes booth-li-bo-sleeve-rotatex { 0% { rotate: x 0deg; } 100% { rotate: x -100deg; } }
 @keyframes booth-li-bo-sleeve-translate { 0% { translate: 0px 0px; } 100% { translate: 0px 60px; } }
 @keyframes booth-li-bo-sleeve-opacity { 0% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes booth-li-bo-sleeve-scale { 0% { scale: 0.94; } 100% { scale: 1; } }
-@keyframes booth-li-bo-sleeve-translate-2 { 0% { translate: 0px -26px; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); } 50% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); } 100% { translate: 0px 60px; } }
+@keyframes booth-li-bo-sleeve-translate-2 { 0% { translate: 0px -26px; animation-timing-function: linear(0, 0.0019 3.1%, 0.0077 6.2%, 0.0173 9.3%, 0.0313 12.5%, 0.0487 15.6%, 0.0699 18.7%, 0.095 21.8%, 0.125 25%, 0.1602 28.3%, 0.201 31.7%, 0.2464 35.1%, 0.2964 38.5%, 0.3478 41.7%, 0.4032 44.9%, 0.4551 47.7%, 0.5713 53.7%, 0.6163 56.2%, 0.6589 58.7%, 0.7066 61.7%, 0.7508 64.7%, 0.7913 67.7%, 0.8295 70.8%, 0.8689 74.4%, 0.9041 78.1%, 0.933 81.7%, 0.9574 85.4%, 0.9758 89%, 0.9893 92.7%, 0.9973 96.3%, 1); } 50% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); } 100% { translate: 0px 60px; } }
 @keyframes booth-li-bo-sleeve-scale-2 { 0% { scale: 0.88; } 100% { scale: 1; } }
-@keyframes booth-li-bo-sleeve-translate-3 { 0% { translate: 0px -52px; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); } 50% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); } 100% { translate: 0px 60px; } }
+@keyframes booth-li-bo-sleeve-translate-3 { 0% { translate: 0px -52px; animation-timing-function: linear(0, 0.0019 3.1%, 0.0077 6.2%, 0.0173 9.3%, 0.0313 12.5%, 0.0487 15.6%, 0.0699 18.7%, 0.095 21.8%, 0.125 25%, 0.1602 28.3%, 0.201 31.7%, 0.2464 35.1%, 0.2964 38.5%, 0.3478 41.7%, 0.4032 44.9%, 0.4551 47.7%, 0.5713 53.7%, 0.6163 56.2%, 0.6589 58.7%, 0.7066 61.7%, 0.7508 64.7%, 0.7913 67.7%, 0.8295 70.8%, 0.8689 74.4%, 0.9041 78.1%, 0.933 81.7%, 0.9574 85.4%, 0.9758 89%, 0.9893 92.7%, 0.9973 96.3%, 1); } 50% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); } 100% { translate: 0px 60px; } }
 @keyframes booth-li-bo-sleeve-translate-4 { 0% { translate: 0px -52px; } 100% { translate: 0px 0px; } }
 }
+}
 </style>
-<style data-8b-part="scene:contact">
+<style data-8b-part="scene:contact" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #contact .ct-route-cream { stroke-dasharray: 246, 246; }
-[data-8b-live] #contact .ct-route-ink { stroke-dasharray: 246, 246; }
-[data-8b-live] #contact .ct-map { view-timeline: --contact-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #contact .ct-zoom { animation-name: contact-g-ct-zoom-scale, contact-g-ct-zoom-rotate; animation-timeline: --contact-t1; animation-range: cover 8vh cover 50%; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; transform-origin: 300px 300px; }
-[data-8b-live] #contact .ct-route-cream, [data-8b-live] #contact .ct-route-ink { animation-name: contact-path-ct-route-cream-strokedashoffset; animation-timeline: --contact-t1; animation-range: cover calc(15% + 5.6vh) cover 50%; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); animation-fill-mode: both; }
+#contact .ct-route-cream { stroke-dasharray: 246, 246; }
+#contact .ct-route-ink { stroke-dasharray: 246, 246; }
+html { --ease-power1-inout: linear(0, 0.0019 3.1%, 0.0077 6.2%, 0.0173 9.3%, 0.0313 12.5%, 0.0487 15.6%, 0.0699 18.7%, 0.095 21.8%, 0.125 25%, 0.1602 28.3%, 0.201 31.7%, 0.2464 35.1%, 0.2964 38.5%, 0.3478 41.7%, 0.4032 44.9%, 0.4551 47.7%, 0.5713 53.7%, 0.6163 56.2%, 0.6589 58.7%, 0.7066 61.7%, 0.7508 64.7%, 0.7913 67.7%, 0.8295 70.8%, 0.8689 74.4%, 0.9041 78.1%, 0.933 81.7%, 0.9574 85.4%, 0.9758 89%, 0.9893 92.7%, 0.9973 96.3%, 1); }
+#contact .ct-map { view-timeline: --contact-t1 block; view-timeline-inset: 0; }
+#contact .ct-zoom { transform-box: view-box; transform-origin: 300px 300px; animation-name: contact-g-ct-zoom-scale, contact-g-ct-zoom-rotate; animation-timeline: --contact-t1; animation-range: cover 8vh cover 50%; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+#contact .ct-route-cream, #contact .ct-route-ink { animation-name: contact-path-ct-route-cream-strokedashoffset; animation-timeline: --contact-t1; animation-range: cover calc(15% + 5.6vh) cover 50%; animation-timing-function: var(--ease-power1-inout); animation-fill-mode: both; }
 @keyframes contact-g-ct-zoom-scale { 0% { scale: 0.72; } 100% { scale: 1; } }
 @keyframes contact-g-ct-zoom-rotate { 0% { rotate: -14deg; } 100% { rotate: 0deg; } }
 @keyframes contact-path-ct-route-cream-strokedashoffset { 0% { stroke-dashoffset: 246px; } 100% { stroke-dashoffset: 0px; } }
 }
+}
 </style>
-<script data-8b-part="motion-gate">
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
-</script>
+<style data-8b-part="scene:opening" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer sections {
+  #opening .op-in { animation: op-in 1s cubic-bezier(.16,.7,.22,1) backwards; }
+  #opening .op-in--2 { animation-delay: .07s; }
+  #opening .op-in--3 { animation-delay: .14s; }
+  #opening .op-in--4 { animation-delay: .2s; }
+  #opening .op-copy { animation: op-copy .8s cubic-bezier(.16,.7,.22,1) backwards; }
+  #opening .op-streak { animation: op-streak 2.4s linear infinite; }
+  #opening.is-off .op-streak { animation-play-state: paused; }
+}
+@layer scenes {
+  #opening .op-photo { --op-sx: -60px; --op-sy: 104px; animation: op-in 1.1s cubic-bezier(.16, .7, .22, 1) .1s backwards; }
+  #opening .op-photo--b { animation-delay: .18s; }
+  #opening .op-text > * { animation: op-copy .8s cubic-bezier(.16, .7, .22, 1) backwards; animation-delay: calc((sibling-index() - 1) * .06s); }
+}
+}
+</style>
 </head>
 <body>
 <!-- navigation: top bar: stripe mark and wordmark, five section links, Book a party button; hides on scroll down; full-screen phone menu -->
-<header id="nav" data-8b-section="navigation">
+<header id="nav" data-8b-section="navigation" data-8b-bar="hide" data-8b-bar-after="96px">
   <a class="nav__logo" href="#opening" aria-label="Spinway Roller Rink, back to the top">
     <svg class="nav__mark" viewBox="0 0 34 26" aria-hidden="true" focusable="false"><rect width="34" height="6" fill="var(--color-4)"/><rect y="10" width="34" height="6" fill="var(--color-5)"/><rect y="20" width="34" height="6" fill="var(--color-6)"/></svg>
     <span class="nav__name">Spinway</span>
   </a>
   <nav aria-label="Main">
-    <ul class="nav__links" data-8b-items=":scope > li">
+    <ul class="nav__links" data-8b-items>
       <li><a class="m-link-2" href="#sessions">Sessions</a></li>
       <li><a class="m-link-2" href="#lessons">Lessons</a></li>
       <li><a class="m-link-2" href="#seasons">Fifty seasons</a></li>
@@ -629,13 +644,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </ul>
   </nav>
   <a class="m-btn nav__cta" href="#parties"><span class="m-btn__label">Book a party</span></a>
-  <button class="m-icon-btn nav__toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="m-icon-btn__bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="sr-only">Open the menu</span></button>
-  <div id="menu" class="menu" hidden>
+  <button class="m-icon-btn nav__toggle" type="button" popovertarget="menu"><span class="m-icon-btn__bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="sr-only">Open the menu</span></button>
+  <div id="menu" class="menu" popover>
     <div class="menu__top">
       <span class="menu__name">Spinway</span>
-      <button class="m-icon-btn menu__close" type="button"><span class="m-icon-btn__bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="sr-only">Close the menu</span></button>
+      <button class="m-icon-btn menu__close" type="button" popovertarget="menu" popovertargetaction="hide" autofocus><span class="m-icon-btn__bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="sr-only">Close the menu</span></button>
     </div>
-    <ul class="menu__links" data-8b-items=":scope > li">
+    <ul class="menu__links" data-8b-items>
       <li><a class="m-link-2" href="#parties">Book a party</a></li>
       <li><a class="m-link-2" href="#sessions">Sessions</a></li>
       <li><a class="m-link-2" href="#lessons">Lessons</a></li>
@@ -644,7 +659,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <li><a class="m-link-2" href="#contact">Visit</a></li>
     </ul>
   </div>
-</header>
+<span class="mark nav-mark-1" data-8b-motion="mark" data-8b-enter="0% toggle" style="top: 40px" aria-hidden="true" hidden></span></header>
 <main>
 <!-- opening: first screen: two cut-corner photos beside the headline, a short story of the floor, two buttons and a link (animation: scene:opening) -->
 <section id="opening" data-8b-section="opening" aria-labelledby="opening-title">
@@ -672,7 +687,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <h2 class="m-text-3" id="sessions-title">Five sessions a week</h2>
       <p class="m-text">Skate rental is in every ticket. Bring your own quads and we will check the wheels and toe stops for free at the counter.</p>
     </div>
-    <ol class="ss-list" data-8b-items=":scope > li" data-8b-fixed="5">
+    <ol class="ss-list" data-8b-items data-8b-fixed="5">
       <li class="ss-row m-surface">
         <p class="m-text-6 ss-day">Tuesday</p>
         <div class="ss-what"><h3 class="m-text-6">Adults Only</h3><p class="m-text">Eighteen and over. Soul, funk and slow laps with the lights half down.</p></div>
@@ -719,7 +734,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <h2 class="m-text-3" id="floor-title">Sixteen hundred boards of hard maple</h2>
       <span class="m-stripes" aria-hidden="true" data-8b-motion="stripes" data-8b-enter="92%"></span>
       <p class="m-text-5">The floor is the rink. Ours is northern hard maple, tongue and groove, laid over a sprung timber frame so your knees forgive the falls.</p>
-      <ul class="fl-facts" data-8b-items=":scope > li">
+      <ul class="fl-facts" data-8b-items>
         <li data-8b-motion="slant" data-8b-enter="90%"><h3 class="m-text-6">Sprung, not slab</h3><p class="m-text">Timber joists under every board give a softer landing than concrete.</p></li>
         <li data-8b-motion="slant" data-8b-enter="90%"><h3 class="m-text-6">Sealed every August</h3><p class="m-text">We close from 4 to 18 August, sand it back and lay seven coats.</p></li>
         <li data-8b-motion="slant" data-8b-enter="90%"><h3 class="m-text-6">Skates only past the rail</h3><p class="m-text">No street shoes on the maple, ever. Socks are fine for birthday photos.</p></li>
@@ -739,7 +754,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <figure class="m-frame ls-photo"><div class="m-frame__clip"><img src="https://images.unsplash.com/photo-1578057183197-423269e14014?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8cm9sbGVyJTIwcmlua3xlbnwxfDB8fHwxNzkxMjk4OTMxfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=610&amp;q=60" alt="A skater lacing up teal quad skates at the edge of the floor" width="4752" height="3168" loading="lazy"></div></figure>
     </div>
     <div class="ls-floor">
-      <ol class="ls-steps" data-8b-items=":scope > li" data-8b-fixed="4">
+      <ol class="ls-steps" data-8b-items data-8b-fixed="4">
         <li class="ls-step m-surface" style="--ls-n:1"><span class="ls-ring">1</span><h3 class="m-text-6">Stand, then fall</h3><p class="m-text">We teach the safe fall first, so the floor stops being scary.</p><p class="m-text-4">Weeks 1–2</p></li>
         <li class="ls-step m-surface-2" style="--ls-n:2"><span class="ls-ring">2</span><h3 class="m-text-6">Glide</h3><p class="m-text">Push, roll, recover. Long strides down the straight.</p><p class="m-text-4">Weeks 3–4</p></li>
         <li class="ls-step m-surface-3" style="--ls-n:3"><span class="ls-ring">3</span><h3 class="m-text-6">Stop</h3><p class="m-text">The toe stop, then the T-stop. Brakes before speed.</p><p class="m-text-4">Weeks 5–6</p></li>
@@ -762,7 +777,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="m-text-5">Rental quads in every size from kids’ 10 to adult 14, re-laced every week and re-wheeled every spring. The wheel colour tells the size at a glance.</p>
     </div>
     <figure class="m-frame sk-photo--wall" data-8b-motion="drift"><div class="m-frame__clip"><img src="https://images.unsplash.com/photo-1674247004472-1601a23df9c0?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8cm9sbGVyJTIwcmlua3xlbnwxfDB8fHwxNzkxMjk4OTMxfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=760&amp;q=60" alt="Rows of rental skates on numbered wooden shelves behind the counter" width="6188" height="4125" loading="lazy"></div></figure>
-    <ul class="sk-sizes" data-8b-items=":scope > li">
+    <ul class="sk-sizes" data-8b-items>
       <li data-8b-motion="slant" data-8b-enter="90%"><span class="sk-wheel" style="--sk-c:var(--color-4)" aria-hidden="true"></span><p class="m-text-6">Yellow wheels</p><p class="m-text-4">Kids 10–13</p></li>
       <li data-8b-motion="slant" data-8b-enter="90%"><span class="sk-wheel" style="--sk-c:var(--color-5)" aria-hidden="true"></span><p class="m-text-6">Orange wheels</p><p class="m-text-4">Adult 1–5</p></li>
       <li data-8b-motion="slant" data-8b-enter="90%"><span class="sk-wheel" style="--sk-c:var(--color-6)" aria-hidden="true"></span><p class="m-text-6">Red wheels</p><p class="m-text-4">Adult 6–10</p></li>
@@ -771,7 +786,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <figure class="m-frame sk-photo--pile" data-8b-motion="drift"><div class="m-frame__clip"><img src="https://images.unsplash.com/photo-1761089867735-abc1ce8e2eca?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8cm9sbGVyJTIwcmlua3xlbnwxfDB8fHwxNzkxMjk4OTMxfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=610&amp;q=60" alt="A heap of colourful quad skates with bright wheels, laces and toe stops" width="6000" height="4000" loading="lazy"></div></figure>
     <div class="sk-shop">
       <h3 class="m-text-6">From the pro shop</h3>
-      <ul data-8b-items=":scope > li">
+      <ul data-8b-items>
         <li class="m-text"><span>Outdoor wheels, set of eight</span><span>$64</span></li>
         <li class="m-text"><span>Toe stops, pair</span><span>$18</span></li>
         <li class="m-text"><span>Bearings, set of sixteen</span><span>$38</span></li>
@@ -789,8 +804,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <h2 class="m-text-3" id="seasons-title">Fifty seasons on the same floor</h2>
       <p class="m-text">A roof, two fryers, one rescue and a lot of records. The boards never changed.</p>
     </div>
-    <div class="se-viewport">
-      <ol class="se-track" data-8b-items=":scope > li">
+    <div class="se-viewport" data-8b-box="se-viewport@section">
+      <ol class="se-track" data-8b-items data-8b-box="se-track@section">
         <li class="se-item se-item--wide">
           <p class="se-year">1976</p>
           <h3 class="m-text-6">Doors open</h3>
@@ -855,7 +870,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       </div>
       <figure class="m-frame pa-photo" data-8b-motion="drift"><div class="m-frame__clip"><img src="https://images.unsplash.com/photo-1644566498425-4a42cb7c4dcd?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTF8fGtpZHMlMjBiaXJ0aGRheSUyMHBhcnR5JTIwc2thdGluZ3xlbnwxfDB8fHwxNzkxMjk4OTU0fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=610&amp;q=60" alt="Two girls laughing at a birthday party with balloons and a paper banner" width="6240" height="4160" loading="lazy"></div></figure>
     </div>
-    <ul class="pa-panels" data-8b-items=":scope > li">
+    <ul class="pa-panels" data-8b-items>
       <li class="pa-panel m-surface" data-8b-motion="slant" data-8b-enter="90%">
         <h3 class="m-text-6">The Lap</h3>
         <ul class="m-text"><li>Up to 10 skaters</li><li>Two hours on a public session</li><li>Party table, rental and a slice each</li></ul>
@@ -886,9 +901,9 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <h2 class="m-text-3" id="booth-title">Records from the booth</h2>
       <p class="m-text-5">Friday nights are vinyl only. Dee Marlowe has run the booth since 1988 and keeps four crates under the counter, one for each era of the rink.</p>
       <figure class="m-frame bo-photo"><div class="m-frame__clip"><img src="https://images.unsplash.com/photo-1633379314499-d7e5a47c6ca7?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTN8fGRqJTIwdHVybnRhYmxlJTIwdmlueWx8ZW58MXwwfHx8MTc5MTI5ODk1MXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=610&amp;q=60" alt="A hand resting on a spinning record on a turntable in the booth" width="7952" height="5304" loading="lazy"></div></figure>
-      <form data-8b-placeholder="form" class="bo-form" action="#booth" novalidate>
+      <form data-8b-placeholder="form" class="bo-form" action="#booth">
         <div class="bo-form-row">
-          <label class="m-field"><span class="m-field__label">Request a record for Friday</span><input class="m-field__input" type="text" name="request" autocomplete="off" placeholder="Song and artist"></label>
+          <label class="m-field"><span class="m-field__label">Request a record for Friday</span><input class="m-field__input" type="text" name="request" autocomplete="off" placeholder="Song and artist" required></label>
         </div>
         <button class="m-btn" type="submit"><span class="m-btn__label">Send to the booth</span></button>
         <p class="m-text bo-msg" role="status" aria-live="polite"></p>
@@ -898,7 +913,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </div>
     <div class="bo-crates">
       <div class="bo-stage">
-        <ol class="bo-stack" data-8b-items=":scope > li" data-8b-fixed="4">
+        <ol class="bo-stack" data-8b-items data-8b-fixed="4">
           <li class="bo-sleeve m-surface"><span class="bo-rings" aria-hidden="true"></span><h3 class="m-text-6">Crate one: 1976 to 1983</h3><p class="m-text">Disco, Philly soul and roller boogie. The couples’ skate always comes from this crate.</p></li>
           <li class="bo-sleeve m-surface-2"><span class="bo-rings" aria-hidden="true"></span><h3 class="m-text-6">Crate two: the eighties</h3><p class="m-text">Electro, freestyle and synth-pop. It plays when the lights go pink.</p></li>
           <li class="bo-sleeve m-surface-3"><span class="bo-rings" aria-hidden="true"></span><h3 class="m-text-6">Crate three: the nineties</h3><p class="m-text">House and hip-hop for the inline summer and every summer after.</p></li>
@@ -917,7 +932,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <span class="m-stripes" aria-hidden="true" data-8b-motion="stripes" data-8b-enter="92%"></span>
       <p class="m-text-5">Still wondering? Call the counter during any session and someone will pick up between songs.</p>
     </div>
-    <div class="fq-list" data-8b-items=":scope > details">
+    <div class="fq-list" data-8b-items>
       <details data-8b-motion="slant" data-8b-enter="90%"><summary><span class="m-text-6">Do I need my own skates?</span><span class="fq-mark" aria-hidden="true"></span></summary><p class="m-text">No. Rental quads are included in every ticket. Your own quads or inline skates are welcome if the wheels are clean and the toe stops are not metal.</p></details>
       <details data-8b-motion="slant" data-8b-enter="90%"><summary><span class="m-text-6">Is there a minimum age?</span><span class="fq-mark" aria-hidden="true"></span></summary><p class="m-text">Children of any age can skate with an adult on the floor. Lessons start at six, and Tuesday nights are eighteen and over.</p></details>
       <details data-8b-motion="slant" data-8b-enter="90%"><summary><span class="m-text-6">Do I have to wear a helmet?</span><span class="fq-mark" aria-hidden="true"></span></summary><p class="m-text">Helmets are required for under-twelves and lent free at the counter. Wrist guards are a good idea for anyone on their first few sessions.</p></details>
@@ -989,7 +1004,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <span class="m-stripes" aria-hidden="true" data-8b-motion="stripes" data-8b-enter="92%"></span>
     <div class="ft-row">
       <nav aria-label="Footer">
-        <ul class="ft-links" data-8b-items=":scope > li">
+        <ul class="ft-links" data-8b-items>
           <li><a class="m-link-2" href="#sessions">Sessions</a></li>
           <li><a class="m-link-2" href="#lessons">Lessons</a></li>
           <li><a class="m-link-2" href="#parties">Parties</a></li>
@@ -997,7 +1012,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <li><a class="m-link-2" href="#contact">Visit</a></li>
         </ul>
       </nav>
-      <ul class="ft-links" data-8b-items=":scope > li">
+      <ul class="ft-links" data-8b-items>
         <li><a data-8b-placeholder="social" class="m-link-2" href="https://www.instagram.com/">Instagram</a></li>
         <li><a data-8b-placeholder="social" class="m-link-2" href="https://www.facebook.com/">Facebook</a></li>
       </ul>
@@ -1006,118 +1021,83 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
 </footer>
 
-<script data-8b-part="section-script:nav">
-(() => {
-  const nav = document.getElementById('nav');
-  const menu = document.getElementById('menu');
-  if (!nav) return;
-  const toggle = nav.querySelector('.nav__toggle');
-  let lastY = window.scrollY, run = 0;
-  const onScroll = () => {
-    const y = window.scrollY, dy = y - lastY;
-    lastY = y;
-    nav.classList.toggle('is-solid', y > 40);
-    if (menu && !menu.hidden) return;
-    if (y < 80) { nav.classList.remove('is-hidden'); run = 0; return; }
-    if (dy === 0) return;
-    if (Math.sign(dy) !== Math.sign(run)) run = 0;
-    run += dy;
-    if (run > 30) nav.classList.add('is-hidden');
-    else if (run < -30) nav.classList.remove('is-hidden');
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  nav.addEventListener('focusin', () => nav.classList.remove('is-hidden'));
-  onScroll();
-  if (!menu || !toggle) return;
-  const close = menu.querySelector('.menu__close');
-  const setOpen = open => {
-    menu.hidden = !open;
-    toggle.setAttribute('aria-expanded', String(open));
-    document.documentElement.style.overflow = open ? 'hidden' : '';
-    if (open) { nav.classList.remove('is-hidden'); window.motionKit?.wheel?.stop(); (close || menu).focus(); }
-    else { window.motionKit?.wheel?.start(); toggle.focus({ preventScroll: true }); }
-  };
-  toggle.addEventListener('click', () => setOpen(menu.hidden));
-  close?.addEventListener('click', () => setOpen(false));
-  menu.addEventListener('keydown', event => { if (event.key === 'Escape') setOpen(false); });
-  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    menu.hidden = true;
-    toggle.setAttribute('aria-expanded', 'false');
-    document.documentElement.style.overflow = '';
-    window.motionKit?.wheel?.start();
-  }));
-})();
-</script>
 
-<script data-8b-part="section-script:booth">
-(() => {
-  const form = document.querySelector('#booth .bo-form');
-  if (!form) return;
-  const input = form.querySelector('input');
-  const msg = form.querySelector('.bo-msg');
-  const ok = form.querySelector('.bo-ok');
-  const empty = form.querySelector('.bo-empty');
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!input.value.trim()) { msg.textContent = empty.content.textContent; input.focus(); return; }
-    msg.textContent = ok.content.textContent;
-    form.reset();
-  });
-})();
-</script>
 
-<script data-8b-part="motion-kit">
+<script data-8b-part="8b">
 (() => {
-const live = document.documentElement.hasAttribute('data-8b-live');
+const root = document.documentElement;
+const live = matchMedia('(prefers-reduced-motion: no-preference)').matches
+&& CSS.supports('animation-timeline: view()') && CSS.supports('order: sibling-index()');
+const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
+const sheet = css => { const s = new CSSStyleSheet(); s.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]; };
+const guard = (name, fn) => { try { fn(); } catch (error) { console.error(`[8b] ${name} failed`, error); } };
 const measures = new Set();
 let queued = false;
-const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
-const remeasure = () => {
-if (queued) return;
-queued = true;
-requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
-};
-const realign = () => document.getAnimations().forEach(animation => {
-if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
-});
-window.motionKit = {
-live,
-box(element) {
+const measure = fn => { measures.add(fn); guard('measure', fn); };
+const remeasure = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; measures.forEach(fn => guard('measure', fn)); }); };
+const box = element => {
 if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
 let x = 0, y = 0, node = element;
 while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
 return { x, y, w: element.offsetWidth, h: element.offsetHeight };
-},
-set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
-measure(fn) { if (!live) return; measures.add(fn); run(fn); },
-scene(id, fn) {
-if (!live) return;
-try { fn(); } catch (error) {
-console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
-document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
-}
-}
 };
-if (!live) { window.motionReady = Promise.resolve(); return; }
-const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
-let items;
-try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
-items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
-});
-number();
-measures.add(number);
-requestAnimationFrame(realign);
+let settled;
+window.motionReady = new Promise(resolve => { settled = resolve; });
+
+ready(() => {
+if (live) guard('copies', () => document.querySelectorAll('[data-8b-copies]').forEach(element => {
+const [count, mode] = element.getAttribute('data-8b-copies').trim().split(/\s+/);
+const n = Math.max(0, parseInt(count, 10) || 0);
+const sources = mode === 'children' ? [...element.children] : [element];
+const clean = copy => {
+copy.removeAttribute('data-8b-copies');
+copy.setAttribute('aria-hidden', 'true');
+copy.setAttribute('inert', '');
+copy.classList.add('is-copy');
+[copy, ...copy.querySelectorAll('[id]')].forEach(node => node.removeAttribute('id'));
+[copy, ...copy.querySelectorAll('[data-8b-box]')].forEach(node => node.removeAttribute('data-8b-box'));
+copy.querySelectorAll('img').forEach(img => { img.alt = ''; img.removeAttribute('fetchpriority'); });
+if (copy.tagName === 'IMG') { copy.alt = ''; copy.removeAttribute('fetchpriority'); }
+};
+sources.forEach(source => { source.style.setProperty('--copy', 0); source.style.setProperty('--copies', n); });
+let anchor = element;
+for (let k = 1; k <= n; k++) {
+const made = sources.map(source => { const copy = source.cloneNode(true); clean(copy); copy.style.setProperty('--copy', k); return copy; });
+if (mode === 'children') element.append(...made);
+else { anchor.after(made[0]); anchor = made[0]; }
+}
+}));
+
 new ResizeObserver(remeasure).observe(document.body);
-document.fonts?.ready.then(remeasure);
+document.fonts.ready.then(remeasure);
 addEventListener('load', remeasure);
-window.motionReady = (document.fonts?.ready ?? Promise.resolve()).then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
-let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+
+guard('box', () => {
+const boxes = [...document.querySelectorAll('[data-8b-box]')];
+measure(() => {
+const writes = [[root, '--doc-h', root.scrollHeight + 'px']], bases = new Map();
+for (const element of boxes) {
+const section = element.closest('[data-8b-section]') || root;
+if (!bases.has(section)) bases.set(section, box(section));
+const own = box(element), base = bases.get(section);
+const values = { x: own.x - base.x, y: own.y - base.y, px: own.x, py: own.y, w: own.w, h: own.h, cw: element.clientWidth, ch: element.clientHeight, sw: element.scrollWidth, sh: element.scrollHeight };
+for (const token of element.getAttribute('data-8b-box').trim().split(/\s+/)) {
+const [name, where] = token.split('@');
+const target = where === 'section' ? section : where === 'html' ? root : element;
+for (const [key, value] of Object.entries(values)) {
+const rounded = Math.round(value * 100) / 100;
+writes.push([target, `--${name}-${key}`, rounded + 'px'], [target, `--${name}-${key}-n`, rounded]);
+}
+}
+}
+for (const [target, name, value] of writes) target.style.setProperty(name, value);
+});
+});
+
+if (live && matchMedia('(pointer: fine)').matches) guard('wheel', () => {
+let target = scrollY, current = scrollY, last = 0, running = false;
 const inner = (node, dy) => {
-for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+for (; node && node !== document.body && node !== root; node = node.parentElement) {
 if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
 if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
 }
@@ -1131,114 +1111,138 @@ scrollTo({ top: current, behavior: 'instant' });
 if (current !== target) requestAnimationFrame(step); else running = false;
 };
 addEventListener('wheel', event => {
-if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+if (event.ctrlKey || document.querySelector(':popover-open') || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
 event.preventDefault();
 if (!running) target = current = scrollY;
 const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
-target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+target = Math.max(0, Math.min(root.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
 if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
 }, { passive: false });
-kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const at = element => {
-const own = /^(\d{1,3}(?:\.\d+)?)%$/.exec((element.getAttribute('data-8b-enter') || '').trim());
-return own && +own[1] <= 100 ? own[1] / 100 : 0.88;
-};
-let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
-let queued = false;
+});
+
+if (live) guard('enter', () => {
+const at = element => { const own = parseFloat(element.getAttribute('data-8b-enter')); return own >= 0 && own <= 100 ? own / 100 : 0.88; };
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element), back: /\btoggle\b/.test(element.getAttribute('data-8b-enter')) }));
+let checking = false;
 const check = () => {
-queued = false;
-pending = pending.filter(item => {
-if (item.y > scrollY + innerHeight * item.at) return true;
-item.element.classList.add('is-in');
-return false;
-});
+checking = false;
+pending = pending.filter(item => { const out = item.y >= scrollY + innerHeight * item.at; item.element.classList.toggle('is-in', !out); return out || item.back; });
 };
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
-kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+const queue = () => { if (!checking) { checking = true; requestAnimationFrame(check); } };
+measure(() => { pending.forEach(item => { item.y = box(item.element).y; }); queue(); });
 addEventListener('scroll', queue, { passive: true });
-})();
-(() => {
-if (!window.motionKit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const watch = new IntersectionObserver(entries => entries.forEach(entry => entry.target.toggleAttribute('data-8b-off', !entry.isIntersecting)));
-const watched = new WeakSet();
-const scan = () => document.getAnimations().forEach(animation => {
+});
+
+if (live) guard('split', () => {
+sheet('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+const sources = new WeakMap(), widths = new WeakMap(), segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
+const split = element => {
+const mode = element.getAttribute('data-8b-split'), again = sources.has(element);
+if (again) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
+const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), texts = [];
+while (walker.nextNode()) texts.push(walker.currentNode);
+let index = 0;
+for (const node of texts) {
+const fragment = document.createDocumentFragment();
+for (const piece of node.data.split(/(\s+)/)) {
+if (!piece) continue;
+if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
+const word = span('w');
+if (mode === 'chars') {
+word.setAttribute('aria-hidden', 'true');
+for (const part of segmenter.segment(piece)) { const c = span('c', part.segment); c.style.setProperty('--i', index++); word.append(c); }
+} else { word.textContent = piece; if (mode === 'words') word.style.setProperty('--i', index++); }
+fragment.append(word);
+}
+node.replaceWith(fragment);
+}
+if (mode === 'chars') element.append(span('kit-sr', element.textContent.replace(/\s+/g, ' ').trim()));
+if (mode === 'lines') {
+const lines = [];
+let top = null;
+for (const child of [...element.childNodes]) {
+const probe = child.nodeType === 1 ? child : null;
+const y = probe ? probe.getBoundingClientRect().top : top;
+if (probe && (top === null || Math.abs(y - top) > 2)) { lines.push([]); top = y; }
+if (!lines.length) lines.push([]);
+lines.at(-1).push(child);
+}
+lines.forEach((nodes, i) => { const line = span('line'), inner = span('line__in'); line.style.setProperty('--i', i); nodes[0].before(line); inner.append(...nodes); line.append(inner); });
+index = lines.length;
+widths.set(element, element.clientWidth);
+}
+element.style.setProperty('--n', index);
+if (again) element.getAnimations({ subtree: true }).forEach(animation => { if (animation.timeline === document.timeline) try { animation.finish(); } catch {} });
+};
+const pending = [];
+let busy = false;
+const drain = () => {
+if (busy) return;
+const element = pending.shift();
+if (!element) return;
+busy = true;
+setTimeout(() => { guard('split', () => split(element)); busy = false; drain(); }, 0);
+};
+const near = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) return; near.unobserve(entry.target); pending.push(entry.target); drain(); }), { rootMargin: '100% 0px' });
+document.fonts.ready.then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
+measures.add(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => { if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); } }));
+});
+
+if (live) guard('loops', () => {
+sheet('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+const seen = new Set(), loops = new Map(), started = new Set();
+let looking = false;
+const watch = new IntersectionObserver(entries => {
+entries.forEach(entry => entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target));
+loops.forEach((section, element) => element.toggleAttribute('data-8b-off', !seen.has(element) && !seen.has(section)));
+});
+const look = animations => animations.forEach(animation => {
 const element = animation.effect?.target;
-if (!element || watched.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
-watched.add(element);
-watch.observe(element);
+if (!element || loops.has(element) || animation.timeline !== document.timeline || animation.effect.getTiming().iterations !== Infinity) return;
+const section = element.closest('[data-8b-section],section,header,footer') || element;
+loops.set(element, section); watch.observe(element); watch.observe(section);
 });
-scan();
-addEventListener('load', scan);
-document.addEventListener('animationstart', scan, true);
+look(document.getAnimations());
+addEventListener('load', () => look(document.getAnimations()));
+document.addEventListener('animationstart', event => {
+started.add(event.target);
+if (!looking) { looking = true; requestAnimationFrame(() => { looking = false; started.forEach(element => look(element.getAnimations({ subtree: true }))); started.clear(); }); }
+}, true);
+});
+
+document.querySelectorAll('[data-8b-bar~="hide"]').forEach(bar => guard('bar', () => {
+let after = 0, last = scrollY, travel = 0, frame = 0;
+measure(() => {
+const value = (bar.getAttribute('data-8b-bar-after') || '0px').trim();
+if (/h$/.test(value)) after = parseFloat(value) * bar.offsetHeight;
+else if (/px$|^\d/.test(value)) after = parseFloat(value);
+else { const element = document.querySelector(value); after = element ? box(element).y + element.offsetHeight - bar.offsetHeight : 0; }
+});
+const update = () => {
+frame = 0;
+const y = scrollY, dy = y - last;
+last = y;
+if (y <= after || document.querySelector(':popover-open')) { bar.removeAttribute('data-8b-hidden'); travel = 0; return; }
+if (Math.sign(dy) !== Math.sign(travel)) travel = 0;
+travel += dy;
+if (travel > 6) bar.setAttribute('data-8b-hidden', '');
+else if (travel < -6) bar.removeAttribute('data-8b-hidden');
+};
+addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+bar.addEventListener('focusin', () => bar.removeAttribute('data-8b-hidden'));
+update();
+}));
+
+document.addEventListener('click', event => {
+const link = event.target.closest?.('a[href]');
+const open = link?.closest(':popover-open');
+if (open) open.hidePopover();
+});
+
+if (live) document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(settled))); else settled();
+});
 })();
-</script>
-<script data-8b-part="scene-script:sessions">
-motionKit.scene('sessions', () => {
-  const section = document.getElementById('sessions');
-  const list = section.querySelector('.ss-list');
-  const rows = [...list.querySelectorAll(':scope > .ss-row')];
-  const gap = 6, margin = 6, angle = -58, clearance = 10;
-  const stripeOf = row => {
-    const along = [...row.querySelectorAll('.ss-day, .ss-time, .m-badge')];
-    const top = Math.max(0, Math.min(...along.map(el => el.offsetTop)) - margin);
-    const bottom = Math.min(row.offsetHeight, Math.max(...along.map(el => el.offsetTop + el.offsetHeight)) + margin);
-    return { top, bottom };
-  };
-  const textNodes = [...section.querySelectorAll('.ss-head, .ss-foot')].flatMap(block => {
-    const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, { acceptNode: node => node.textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
-    const nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-    return nodes;
-  });
-  const fit = stripes => {
-    const parent = list.offsetParent || section;
-    const box = parent.getBoundingClientRect();
-    const cx = box.left + parent.clientLeft + list.offsetLeft + list.offsetWidth / 2;
-    const cy = box.top + parent.clientTop + list.offsetTop + list.offsetHeight / 2;
-    const length = rows[0].offsetWidth / 2;
-    const width = (stripes.reduce((sum, s) => sum + s.bottom - s.top, 0) + gap * (rows.length - 1)) / 2;
-    const rad = angle * Math.PI / 180, u = [Math.cos(rad), Math.sin(rad)], v = [-u[1], u[0]];
-    const range = document.createRange();
-    const lines = textNodes.flatMap(node => { range.selectNodeContents(node); return [...range.getClientRects()]; });
-    const clear = scale => lines.every(r => {
-      const dx = (r.left + r.right) / 2 - cx, dy = (r.top + r.bottom) / 2 - cy;
-      const hx = r.width / 2 + clearance, hy = r.height / 2 + clearance, a = length * scale, b = width * scale;
-      return Math.abs(dx) > hx + a * Math.abs(u[0]) + b * Math.abs(v[0])
-        || Math.abs(dy) > hy + a * Math.abs(u[1]) + b * Math.abs(v[1])
-        || Math.abs(dx * u[0] + dy * u[1]) > a + hx * Math.abs(u[0]) + hy * Math.abs(u[1])
-        || Math.abs(dx * v[0] + dy * v[1]) > b + hx * Math.abs(v[0]) + hy * Math.abs(v[1]);
-    });
-    let scale = 1;
-    while (scale > 0.4 && !clear(scale)) scale -= 0.02;
-    return scale;
-  };
-  motionKit.measure(() => {
-    const stripes = rows.map(stripeOf);
-    const total = stripes.reduce((sum, s) => sum + s.bottom - s.top, 0) + gap * (rows.length - 1);
-    let slot = list.clientHeight / 2 - total / 2;
-    rows.forEach((row, i) => {
-      const { top, bottom } = stripes[i];
-      motionKit.set(row, { '--sessions-y': `${slot - (row.offsetTop + top)}px`, '--sessions-top': `${top}px`, '--sessions-bottom': `${row.offsetHeight - bottom}px` });
-      slot += bottom - top + gap;
-    });
-    motionKit.set(list, { '--sessions-fit': fit(stripes) });
-  });
-});
-</script>
-<script data-8b-part="scene-script:seasons">
-motionKit.scene('seasons', () => {
-  const section = document.getElementById('seasons');
-  const track = section.querySelector('.se-track');
-  const viewport = section.querySelector('.se-viewport');
-  motionKit.measure(() => motionKit.set(section, { '--se-run': `${Math.max(0, track.scrollWidth - viewport.clientWidth + parseFloat(getComputedStyle(viewport).paddingLeft) * 2)}px` }));
-});
 </script>
 </body>
 </html>
