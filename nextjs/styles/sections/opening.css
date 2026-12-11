@@ -1,0 +1,63 @@
+/* section:opening: from the HTML version's <style data-8b-part="section:opening"> block */
+@layer template.sections {
+#opening { position: relative; background-color: var(--color-1); color: var(--color-3); overflow: clip; }
+#opening .op-stage { position: absolute; inset: 0 0 auto; height: 100svh; z-index: 0; background-color: var(--color-1); overflow: hidden; }
+#opening .op-svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+#opening .op-svg--port { display: none; }
+@media (max-aspect-ratio: 1/1) {
+  #opening .op-svg--land { display: none; }
+  #opening .op-svg--port { display: block; }
+}
+#opening .op-split { fill: var(--color-2); }
+#opening .op-cream { fill: none; stroke: var(--color-3); stroke-width: var(--op-cw); stroke-linecap: butt; stroke-linejoin: miter; }
+#opening .op-ink { fill: none; stroke-width: var(--op-w); stroke-linecap: butt; stroke-linejoin: miter; }
+#opening .op-digit--1 .op-ink { stroke: var(--color-4); }
+#opening .op-digit--9 .op-ink, #opening .op-ext--9.op-ink { stroke: var(--color-5); }
+#opening .op-digit--7 .op-ink, #opening .op-ext--7.op-ink { stroke: var(--color-1); }
+#opening .op-digit--6 .op-ink, #opening .op-ext--6.op-ink { stroke: var(--color-6); }
+#opening .op-track { display: none; }
+#opening .op-streak { stroke: var(--color-3); stroke-width: var(--op-sw); stroke-linecap: round; opacity: 0; }
+#opening .op-screen { position: relative; z-index: 1; min-height: 100svh; }
+#opening .op-screen--1 { display: grid; align-content: center; padding: 120px var(--space-1) 72px; }
+#opening .op-copy { max-width: 33rem; display: grid; gap: 26px; }
+#opening .op-copy .m-text-2 { max-width: 6em; }
+#opening .op-lead { max-width: 30rem; }
+#opening .op-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+#opening .op-note { color: var(--color-3); }
+#opening .op-screen--2 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; column-gap: 24px; row-gap: 40px; padding: var(--space-2) var(--space-1); background-color: var(--color-2); }
+#opening .op-photos { grid-column: 1 / span 6; position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: end; }
+#opening .op-photo--a { grid-column: 2 / span 3; grid-row: 1; aspect-ratio: 4 / 5.4; }
+#opening .op-photo--b { grid-column: 4 / span 3; grid-row: 1; aspect-ratio: 4 / 3; margin-bottom: -12%; }
+#opening .op-text { grid-column: 8 / span 5; display: grid; gap: 24px; }
+#opening .op-text .m-text-3 { color: var(--color-4); }
+@media (max-width: 899px) {
+  #opening .op-screen--1 { align-content: start; padding-top: 104px; }
+  #opening .op-copy { gap: 20px; }
+  #opening .op-screen--2 { grid-template-columns: minmax(0, 1fr); padding-top: 96px; }
+  #opening .op-photos, #opening .op-text { grid-column: 1; }
+  #opening .op-text { grid-row: 1; }
+  #opening .op-photos { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #opening .op-photo--a { grid-column: 1 / span 4; }
+  #opening .op-photo--b { grid-column: 3 / span 4; margin-bottom: -18%; }
+}
+@media (max-width: 899px) and (max-aspect-ratio: 1/1) {
+  #opening .op-screen--1 .m-text-2 { font-size: clamp(2.6rem, 12.4vw, 4.2rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #opening .op-in { animation: op-in 1s cubic-bezier(.16,.7,.22,1) backwards; }
+  #opening .op-in--2 { animation-delay: .07s; }
+  #opening .op-in--3 { animation-delay: .14s; }
+  #opening .op-in--4 { animation-delay: .2s; }
+  #opening .op-copy { animation: op-copy .8s cubic-bezier(.16,.7,.22,1) backwards; }
+  #opening .op-streak { animation: op-streak 2.4s linear infinite; }
+  #opening.is-off .op-streak { animation-play-state: paused; }
+}
+@keyframes op-in { from { transform: translate(var(--op-sx), var(--op-sy)); } }
+@keyframes op-copy { from { transform: translateY(18px); } }
+#opening .op-text .op-actions { margin-top: 4px; }
+@media (max-width: 899px) {
+  #opening .op-screen--2 { align-content: start; padding-top: 92px; row-gap: 36px; }
+  #opening .op-text { gap: 18px; }
+}
+@keyframes op-streak { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 82% { opacity: 1; } 100% { transform: translate(var(--op-dx), var(--op-dy)); opacity: 0; } }
+}

@@ -1,0 +1,11 @@
+/* scene:contact: from the HTML version's <style data-8b-part="scene:contact"> block */
+@layer template.scenes {
+[data-8b-live] #contact .ct-route-cream { stroke-dasharray: 246, 246; }
+[data-8b-live] #contact .ct-route-ink { stroke-dasharray: 246, 246; }
+[data-8b-live] #contact .ct-map { view-timeline: --contact-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #contact .ct-zoom { animation-name: contact-g-ct-zoom-scale, contact-g-ct-zoom-rotate; animation-timeline: --contact-t1; animation-range: cover 8vh cover 50%; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; transform-origin: 300px 300px; }
+[data-8b-live] #contact .ct-route-cream, [data-8b-live] #contact .ct-route-ink { animation-name: contact-path-ct-route-cream-strokedashoffset; animation-timeline: --contact-t1; animation-range: cover calc(15% + 5.6vh) cover 50%; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); animation-fill-mode: both; }
+@keyframes contact-g-ct-zoom-scale { 0% { scale: 0.72; } 100% { scale: 1; } }
+@keyframes contact-g-ct-zoom-rotate { 0% { rotate: -14deg; } 100% { rotate: 0deg; } }
+@keyframes contact-path-ct-route-cream-strokedashoffset { 0% { stroke-dashoffset: 246px; } 100% { stroke-dashoffset: 0px; } }
+}

@@ -1,0 +1,33 @@
+/* scene:booth: from the HTML version's <style data-8b-part="scene:booth"> block */
+@layer template.scenes {
+@media (prefers-reduced-motion: no-preference) {
+  [data-8b-live] #booth .bo-crates { display: block; height: 260svh; }
+  [data-8b-live] #booth .bo-stage { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; perspective: 1400px; }
+  [data-8b-live] #booth .bo-stack { display: block; position: relative; width: min(100%, 31rem); aspect-ratio: 1; }
+  [data-8b-live] #booth .bo-sleeve { position: absolute; inset: 0; transform-origin: 50% 100%; backface-visibility: hidden; min-height: 0; }
+  [data-8b-live] #booth .bo-intro { position: sticky; top: 96px; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 899px) {
+  [data-8b-live] #booth .bo-crates { height: 240svh; }
+  [data-8b-live] #booth .bo-intro { position: static; }
+  [data-8b-live] #booth .bo-stack { width: min(100%, 26rem); }
+}
+}
+@layer template.scenes {
+[data-8b-live] #booth .bo-stack > li { z-index: calc(4 + var(--i) * -1); }
+[data-8b-live] #booth .bo-crates { view-timeline: --booth-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #booth .bo-stack > li { animation-timeline: --booth-t1; animation-fill-mode: both; transform: none; }
+[data-8b-live] #booth .m-surface { animation-name: booth-li-bo-sleeve-rotatex, booth-li-bo-sleeve-translate, booth-li-bo-sleeve-opacity; animation-range: cover 100vh cover calc(27.7778% + 44.4444vh), cover 100vh cover calc(27.7778% + 44.4444vh), cover calc(13.8889% + 72.2222vh) cover calc(26.3889% + 47.2222vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0), cubic-bezier(0.3333, 0, 0.6667, 0), cubic-bezier(0.3333, 0, 0.6667, 0.3333); }
+[data-8b-live] #booth .m-surface-2, [data-8b-live] #booth .m-surface-3 { animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1), linear, cubic-bezier(0.3333, 0, 0.6667, 0), cubic-bezier(0.3333, 0, 0.6667, 0.3333); }
+[data-8b-live] #booth .m-surface-2 { animation-name: booth-li-bo-sleeve-scale, booth-li-bo-sleeve-translate-2, booth-li-bo-sleeve-rotatex, booth-li-bo-sleeve-opacity; animation-range: cover 100vh cover calc(27.7778% + 44.4444vh), cover 100vh cover calc(55.5556% - 11.1111vh), cover calc(27.7778% + 44.4444vh) cover calc(55.5556% - 11.1111vh), cover calc(41.6667% + 16.6667vh) cover calc(54.1667% - 8.3333vh); }
+[data-8b-live] #booth .m-surface-3 { animation-name: booth-li-bo-sleeve-scale-2, booth-li-bo-sleeve-translate-3, booth-li-bo-sleeve-rotatex, booth-li-bo-sleeve-opacity; animation-range: cover calc(27.7778% + 44.4444vh) cover calc(55.5556% - 11.1111vh), cover calc(27.7778% + 44.4444vh) cover calc(83.3333% - 66.6667vh), cover calc(55.5556% - 11.1111vh) cover calc(83.3333% - 66.6667vh), cover calc(69.4444% - 38.8889vh) cover calc(81.9444% - 63.8889vh); }
+[data-8b-live] #booth .m-surface-5 { animation-name: booth-li-bo-sleeve-scale-2, booth-li-bo-sleeve-translate-4; animation-range: cover calc(55.5556% - 11.1111vh) cover calc(83.3333% - 66.6667vh); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+@keyframes booth-li-bo-sleeve-rotatex { 0% { rotate: x 0deg; } 100% { rotate: x -100deg; } }
+@keyframes booth-li-bo-sleeve-translate { 0% { translate: 0px 0px; } 100% { translate: 0px 60px; } }
+@keyframes booth-li-bo-sleeve-opacity { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes booth-li-bo-sleeve-scale { 0% { scale: 0.94; } 100% { scale: 1; } }
+@keyframes booth-li-bo-sleeve-translate-2 { 0% { translate: 0px -26px; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); } 50% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); } 100% { translate: 0px 60px; } }
+@keyframes booth-li-bo-sleeve-scale-2 { 0% { scale: 0.88; } 100% { scale: 1; } }
+@keyframes booth-li-bo-sleeve-translate-3 { 0% { translate: 0px -52px; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); } 50% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); } 100% { translate: 0px 60px; } }
+@keyframes booth-li-bo-sleeve-translate-4 { 0% { translate: 0px -52px; } 100% { translate: 0px 0px; } }
+}

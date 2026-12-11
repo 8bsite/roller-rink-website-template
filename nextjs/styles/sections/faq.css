@@ -1,0 +1,22 @@
+/* section:faq: from the HTML version's <style data-8b-part="section:faq"> block */
+@layer template.sections {
+#faq { position: relative; background-color: var(--color-4); color: var(--color-7); padding: var(--space-2) 0; overflow: clip; }
+#faq :focus-visible { outline-color: var(--color-7); }
+#faq .fq-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(32px, 6vw, 96px); align-items: start; }
+#faq .fq-head { display: grid; gap: 22px; }
+#faq .fq-head .m-stripes { width: min(240px, 60%); }
+#faq .fq-list { border-top: 2px solid var(--color-7); }
+#faq details { border-bottom: 2px solid var(--color-7); }
+#faq summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; cursor: pointer; list-style: none; }
+#faq summary::-webkit-details-marker { display: none; }
+#faq summary .m-text-6 { font-size: clamp(1.2rem, 1.8vw, 1.5rem); }
+#faq .fq-mark { flex: none; position: relative; width: 30px; height: 30px; }
+#faq .fq-mark::before, #faq .fq-mark::after { content: ""; position: absolute; left: 0; right: 0; top: 13px; height: 4px; background-color: var(--color-7); transition: transform .35s cubic-bezier(.3,.6,.3,1); }
+#faq .fq-mark::after { transform: rotate(90deg); }
+#faq details[open] .fq-mark::after { transform: rotate(0deg); }
+#faq details[open] .fq-mark::before { transform: skewX(-30deg); }
+#faq details p { padding: 0 0 24px; max-width: 40rem; }
+@media (max-width: 899px) {
+  #faq .fq-grid { grid-template-columns: minmax(0, 1fr); }
+}
+}

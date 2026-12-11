@@ -1,0 +1,21 @@
+/* scene:seasons: from the HTML version's <style data-8b-part="scene:seasons"> block */
+@layer template.scenes {
+@media (prefers-reduced-motion: no-preference) {
+  [data-8b-live] #seasons { height: calc(100svh + var(--se-run, 0px)); }
+  [data-8b-live] #seasons .se-stage { position: sticky; top: 0; height: 100svh; min-height: 0; padding: clamp(84px, 12vh, 120px) 0 clamp(28px, 6vh, 64px); align-content: center; }
+  [data-8b-live] #seasons .se-viewport { overflow: visible; }
+  [data-8b-live] #seasons .se-track { display: flex; width: max-content; gap: clamp(40px, 5vw, 72px); padding-top: 34px; align-items: start; }
+  [data-8b-live] #seasons .se-item { width: clamp(260px, 28vw, 400px); }
+  [data-8b-live] #seasons .se-item--wide { width: clamp(300px, 38vw, 540px); }
+  [data-8b-live] #seasons .se-year { font-size: clamp(3.25rem, 7vw, 6.5rem); }
+  [data-8b-live] #seasons .se-band { display: block; position: absolute; left: 0; right: -40vw; top: 0; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-height: 760px) {
+  [data-8b-live] #seasons .se-photo { max-height: 30vh; }
+}
+}
+@layer template.scenes {
+[data-8b-live] #seasons { view-timeline: --seasons-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #seasons .se-track { animation-name: seasons-ol-se-track-translate; animation-timeline: --seasons-t1; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+@keyframes seasons-ol-se-track-translate { 0% { translate: 0px 0px; } 100% { translate: calc(var(--se-run, 0px) * -1) 0px; } }
+}

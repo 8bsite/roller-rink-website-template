@@ -1,0 +1,19 @@
+/* section:seasons: from the HTML version's <style data-8b-part="section:seasons"> block */
+@layer template.sections {
+#seasons { position: relative; background-color: var(--color-5); color: var(--color-7); overflow: clip; }
+#seasons :focus-visible { outline-color: var(--color-7); }
+#seasons .se-stage { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 40px; padding: var(--space-2) 0; }
+#seasons .se-viewport { min-width: 0; }
+#seasons .se-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: 20px 48px; align-items: end; }
+#seasons .se-viewport { position: relative; padding-inline: var(--space-1); }
+#seasons .se-track { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 40px 32px; }
+#seasons .se-item { display: grid; align-content: start; gap: 12px; }
+#seasons .se-year { font-family: var(--font-1); font-size: clamp(3rem, 5vw, 4.5rem); font-weight: 800; line-height: 0.9; letter-spacing: -0.03em; }
+#seasons .se-item .m-text { font-size: 1rem; line-height: 1.5; max-width: 22rem; }
+#seasons .se-photo { aspect-ratio: 4 / 3; width: 100%; }
+#seasons .se-band { display: none; }
+#seasons .se-photo--ball img { object-position: 50% 30%; }
+@media (max-width: 899px) {
+  #seasons .se-head { grid-template-columns: minmax(0, 1fr); }
+}
+}

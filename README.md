@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my venue: name, address, weekly sessions with days, times and prices, lesson fee and start date, rental sizes, party packages and deposit, hours, phone, email>. Keep the gate script in the head, the motion kit, the section ids, the data-8b-* attributes AGENTS.md lists, five session rows, four lesson steps with their --ls-n numbers and four record sleeves; add no animation library. Set the footer wordmark's --len to the new name's length. Never invent prices, hours or contacts; ask me.
 ```
 
-If you vibe code this roller skating website template for Claude Code, Cursor or Codex, hand the agent the real session days, times and prices, the lesson fee and start date, rental sizes, shop prices, party packages, deposit, history, address and hours. The demo invents all of them, including the DJ and the 1976 opening. The agent should replace the name everywhere and set the footer wordmark's --len to its character count. Keep the ids and listed classes: [on a single-scroll site](https://8b.com/templates/one-page/) the menu links point at those ids.
+If you vibe code this roller skating website template for Claude Code, Cursor or Codex, hand the agent the real session days, times and prices, the lesson fee and start date, rental sizes, shop prices, party packages, deposit, history, address and hours. The demo invents all of them, including the DJ and the 1976 opening. The agent should replace the name everywhere and set the footer wordmark's --len to its character count. Keep the ids and listed classes: in a [one page website template](https://8b.com/templates/one-page/) for a roller rink the menu links point at those ids.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=roller-rink-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -77,6 +77,15 @@ Pick this base for a venue with a regular timetable and a history worth telling.
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, email, form, phone, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/roller-rink-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

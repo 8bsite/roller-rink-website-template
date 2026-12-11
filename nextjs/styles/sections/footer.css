@@ -1,0 +1,9 @@
+/* section:footer: from the HTML version's <style data-8b-part="section:footer"> block */
+@layer template.sections {
+#footer { position: relative; background-color: var(--color-7); color: var(--color-3); padding: clamp(64px, 9vw, 120px) 0 36px; overflow: clip; }
+#footer .ft-word { font-size: min(24vw, calc((min(100vw, 1360px) - 2 * var(--space-1)) / (var(--len) * 0.51))); line-height: 0.82; color: var(--color-4); white-space: nowrap; }
+#footer .m-stripes { margin: 18px 0 40px; }
+#footer .ft-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 48px; }
+#footer .ft-links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+#footer .ft-small { margin-top: 36px; color: color-mix(in srgb, var(--color-3) 82%, transparent); font-size: 0.9375rem; }
+}

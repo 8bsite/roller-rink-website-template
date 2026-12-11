@@ -1,0 +1,27 @@
+/* section:sessions: from the HTML version's <style data-8b-part="section:sessions"> block */
+@layer template.sections {
+#sessions { position: relative; background-color: var(--color-7); color: var(--color-3); overflow: clip; }
+#sessions .ss-stage { display: grid; align-content: center; gap: clamp(28px, 4vh, 56px); padding: var(--space-2) 0; }
+#sessions .ss-head { display: grid; gap: 16px; }
+#sessions .ss-head .m-text { max-width: 34rem; }
+#sessions .ss-list { position: relative; display: grid; gap: 6px; padding-inline: var(--space-1); max-width: 1360px; width: 100%; margin-inline: auto; }
+#sessions .ss-row { position: relative; display: grid; grid-template-columns: 11rem minmax(0, 1fr) 8.5rem 5.5rem; align-items: center; gap: 8px 28px; min-height: 78px; padding: 12px 32px; clip-path: inset(0px 0px 0px 0px); }
+#sessions .ss-day { font-size: clamp(1.5rem, 2.2vw, 2rem); }
+#sessions .ss-what { display: grid; gap: 2px; }
+#sessions .ss-what .m-text-6 { font-size: 1.25rem; }
+#sessions .ss-what .m-text { font-size: 0.975rem; line-height: 1.45; }
+#sessions .ss-time { justify-self: start; }
+#sessions .ss-row .m-badge { justify-self: end; }
+#sessions .ss-foot { padding-inline: var(--space-1); max-width: 1360px; width: 100%; margin-inline: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 16px 28px; }
+#sessions .ss-foot .m-text { max-width: 21rem; text-align: right; }
+@media (max-width: 899px) {
+  #sessions .ss-row { grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 14px; min-height: 0; padding: 14px 18px; }
+  #sessions .ss-day { grid-column: 1; grid-row: 1; font-size: 1.375rem; }
+  #sessions .ss-time { grid-column: 2; grid-row: 1; }
+  #sessions .ss-row .m-badge { grid-column: 3; grid-row: 1; }
+  #sessions .ss-what { grid-column: 1 / -1; grid-row: 2; }
+  #sessions .ss-what .m-text { display: none; }
+  #sessions .ss-foot { justify-content: flex-start; }
+  #sessions .ss-foot .m-text { text-align: left; }
+}
+}

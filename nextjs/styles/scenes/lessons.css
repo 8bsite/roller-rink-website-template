@@ -1,0 +1,20 @@
+/* scene:lessons: from the HTML version's <style data-8b-part="scene:lessons"> block */
+@layer template.scenes {
+[data-8b-live] #lessons .ls-steps { view-timeline: --lessons-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #lessons .ls-steps > li { animation-timeline: --lessons-t1; animation-fill-mode: both; transform: none; }
+@keyframes lessons-li-ls-step-translate { 0% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); } 100% { translate: 0px 0px; } }
+@keyframes lessons-li-ls-step-translate-2 { 0% { translate: -26px 0px; } 100% { translate: 0px 0px; } }
+@keyframes lessons-li-ls-step-translate-3 { 0% { translate: -52px 0px; } 100% { translate: 0px 0px; } }
+@keyframes lessons-li-ls-step-translate-4 { 0% { translate: -78px 0px; } 100% { translate: 0px 0px; } }
+@media (min-width: 900px) {
+  [data-8b-live] #lessons .ls-steps > li { animation-name: lessons-li-ls-step-translate; animation-range: cover calc(5vh - 12.8298vh * var(--i) + 19.1489% * var(--i)) cover calc(42.5532% + 19.1489% * var(--i) - 23.5106vh - 12.8298vh * var(--i)); animation-timing-function: linear; }
+}
+@media (max-width: 899px) {
+  [data-8b-live] #lessons .ls-steps > li { animation-range: cover calc(10vh - 12.4468vh * var(--i) + 19.1489% * var(--i)) cover calc(42.5532% + 19.1489% * var(--i) - 17.6596vh - 12.4468vh * var(--i)); }
+  [data-8b-live] #lessons .m-surface { animation-name: lessons-li-ls-step-translate; animation-timing-function: linear; }
+  [data-8b-live] #lessons .m-surface-2, [data-8b-live] #lessons .m-surface-3, [data-8b-live] #lessons .m-surface-5 { animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+  [data-8b-live] #lessons .m-surface-2 { animation-name: lessons-li-ls-step-translate-2; }
+  [data-8b-live] #lessons .m-surface-3 { animation-name: lessons-li-ls-step-translate-3; }
+  [data-8b-live] #lessons .m-surface-5 { animation-name: lessons-li-ls-step-translate-4; }
+}
+}

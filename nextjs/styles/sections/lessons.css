@@ -1,0 +1,20 @@
+/* section:lessons: from the HTML version's <style data-8b-part="section:lessons"> block */
+@layer template.sections {
+#lessons { position: relative; background-color: var(--color-1); color: var(--color-3); padding: var(--space-2) 0; overflow: clip; }
+#lessons .ls-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px 48px; align-items: end; }
+#lessons .ls-head-text { display: grid; gap: 22px; }
+#lessons .ls-photo { aspect-ratio: 4 / 2.7; }
+#lessons .ls-floor { position: relative; margin-top: clamp(56px, 8vw, 104px); overflow: clip; }
+#lessons .ls-steps { --ls-rise: clamp(56px, 7vw, 92px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; }
+#lessons .ls-step { display: grid; align-content: start; gap: 12px; min-height: calc(330px + (var(--ls-n) - 1) * var(--ls-rise)); padding: 26px 24px 30px; }
+#lessons .ls-ring { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; border: 9px solid currentColor; font-family: var(--font-1); font-size: 1.375rem; font-weight: 800; line-height: 1; }
+#lessons .ls-step .m-text { font-size: 1rem; line-height: 1.5; }
+#lessons .ls-base { height: 26px; margin-top: 10px; }
+#lessons .ls-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 40px; }
+@media (max-width: 899px) {
+  #lessons .ls-head { grid-template-columns: minmax(0, 1fr); }
+  #lessons .ls-steps { --ls-rise: 26px; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  #lessons .ls-step { min-height: 0; margin-left: calc((var(--ls-n) - 1) * var(--ls-rise)); padding: 20px 20px 24px; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; }
+  #lessons .ls-ring { grid-row: span 3; width: 52px; height: 52px; border-width: 7px; font-size: 1.125rem; }
+}
+}

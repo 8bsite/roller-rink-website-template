@@ -1,0 +1,21 @@
+/* section:parties: from the HTML version's <style data-8b-part="section:parties"> block */
+@layer template.sections {
+#parties { position: relative; background-color: var(--color-7); color: var(--color-3); padding: var(--space-2) 0; overflow: clip; }
+#parties .pa-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 24px; align-items: end; }
+#parties .pa-head { grid-column: 1 / span 6; display: grid; gap: 22px; }
+#parties .pa-photo { grid-column: 8 / span 5; aspect-ratio: 3 / 2; }
+#parties .pa-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: clamp(48px, 7vw, 88px); }
+#parties .pa-panel { display: grid; align-content: start; gap: 14px; min-height: 340px; padding: 34px 84px 36px 72px; clip-path: polygon(64px 0, 100% 0, calc(100% - 64px) 100%, 0 100%); margin-right: -56px; }
+#parties .pa-panel:last-child { margin-right: 0; }
+#parties .pa-panel .m-text-6 { font-size: clamp(1.75rem, 2.6vw, 2.25rem); }
+#parties .pa-panel ul { display: grid; gap: 6px; }
+#parties .pa-panel li { font-size: 1rem; line-height: 1.4; }
+#parties .pa-panel .m-badge { margin-top: 8px; }
+#parties .pa-foot { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; margin-top: 40px; }
+@media (max-width: 899px) {
+  #parties .pa-head, #parties .pa-photo { grid-column: 1 / -1; }
+  #parties .pa-panels { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  #parties .pa-panel { min-height: 0; margin-right: 0; padding: 26px 26px 30px 44px; clip-path: polygon(32px 0, 100% 0, 100% 100%, 0 100%); }
+  #parties .pa-panel:last-child { padding-right: 26px; }
+}
+}

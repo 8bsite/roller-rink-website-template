@@ -1,0 +1,33 @@
+/* scene:sessions: from the HTML version's <style data-8b-part="scene:sessions"> block */
+@layer template.scenes {
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
+  @media (min-width: 900px) {
+  [data-8b-live] #sessions { height: 210svh; }
+}
+  @media (min-width: 900px) {
+  [data-8b-live] #sessions .ss-stage { position: sticky; top: 0; min-height: 100svh; padding: 88px 0 40px; }
+}
+}
+}
+@layer template.scenes {
+[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
+[data-8b-live] #sessions .ss-list { animation-name: sessions-list-rotate, sessions-list-scale; animation-timeline: --sessions-t1; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
+[data-8b-live] #sessions .ss-list > li { animation-name: sessions-row-y, sessions-row-clip; animation-timeline: --sessions-t1; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
+[data-8b-live] #sessions .ss-list > li > .ss-what { animation-name: sessions-what-opacity; animation-timeline: --sessions-t1; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; }
+@keyframes sessions-list-rotate { 0% { rotate: -58deg; } 100% { rotate: 0deg; } }
+@keyframes sessions-list-scale { 0% { scale: var(--sessions-fit, 1); } 100% { scale: 1; } }
+@keyframes sessions-row-y { 0% { translate: 0px var(--sessions-y, 0px); } 100% { translate: 0px 0px; } }
+@keyframes sessions-row-clip { 0% { clip-path: inset(var(--sessions-top, 0px) 0px var(--sessions-bottom, 0px)); } 100% { clip-path: inset(0px); } }
+@keyframes sessions-what-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
+@media (min-width: 900px) {
+  [data-8b-live] #sessions { view-timeline: --sessions-t1 block; view-timeline-inset: 0; }
+  [data-8b-live] #sessions .ss-list { animation-range: cover 100vh cover calc(53.9216% - 7.8431vh); }
+  [data-8b-live] #sessions .ss-list > li { animation-range: cover calc(29.4118% + 3.9215% * var(--i) + 41.1765vh - 7.8432vh * var(--i)) cover calc(78.4314% + 3.9215% * var(--i) - 56.8627vh - 7.8432vh * var(--i)); }
+  [data-8b-live] #sessions .ss-list > li > .ss-what { animation-range: cover calc(49.0196% + 3.9216% * var(--i) + 1.9608vh - 7.8432vh * var(--i)) cover calc(72.549% + 3.9216% * var(--i) - 45.098vh - 7.8432vh * var(--i)); }
+}
+@media (max-width: 899px) {
+  [data-8b-live] #sessions .ss-list { view-timeline: --sessions-t1 block; view-timeline-inset: 0; animation-range: cover 8vh cover 48.1042vh; }
+  [data-8b-live] #sessions .ss-list > li { animation-range: cover calc(29.875vh + 2.9167vh * var(--i)) cover calc(66.3333vh + 2.9167vh * var(--i)); }
+  [data-8b-live] #sessions .ss-list > li > .ss-what { animation-range: cover calc(44.4583vh + 2.9167vh * var(--i)) cover calc(61.9583vh + 2.9167vh * var(--i)); }
+}
+}

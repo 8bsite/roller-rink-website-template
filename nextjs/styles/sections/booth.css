@@ -1,0 +1,21 @@
+/* section:booth: from the HTML version's <style data-8b-part="section:booth"> block */
+@layer template.sections {
+#booth { position: relative; background-color: var(--color-1); color: var(--color-3); padding: var(--space-2) 0; overflow: clip; }
+#booth .bo-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px clamp(32px, 5vw, 80px); align-items: start; }
+#booth .bo-intro { display: grid; gap: 24px; align-content: start; }
+#booth .bo-photo { aspect-ratio: 3 / 2; }
+#booth .bo-form { display: grid; gap: 14px; max-width: 30rem; }
+#booth .bo-form-row { display: flex; flex-wrap: wrap; gap: 12px; }
+#booth .bo-form .m-field { flex: 1 1 15rem; }
+#booth .bo-msg { min-height: 1.6em; color: var(--color-4); font-weight: 600; }
+#booth .bo-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+#booth .bo-sleeve { position: relative; display: grid; align-content: space-between; gap: 18px; aspect-ratio: 1; padding: clamp(22px, 2.6vw, 34px); overflow: hidden; }
+#booth .bo-sleeve .m-text { font-size: 1rem; line-height: 1.45; position: relative; }
+#booth .bo-sleeve .m-text-6 { position: relative; font-size: clamp(1.4rem, 2.2vw, 1.9rem); }
+#booth .bo-rings { position: absolute; right: -22%; bottom: -22%; width: 70%; aspect-ratio: 1; border-radius: 50%; border: 18px solid currentColor; opacity: .16; background: radial-gradient(circle, currentColor 0 12%, transparent 12% 40%, currentColor 40% 47%, transparent 47%); }
+@media (max-width: 899px) {
+  #booth .bo-grid { grid-template-columns: minmax(0, 1fr); }
+  #booth .bo-stack { grid-template-columns: minmax(0, 1fr); }
+  #booth .bo-sleeve { aspect-ratio: auto; min-height: 300px; }
+}
+}

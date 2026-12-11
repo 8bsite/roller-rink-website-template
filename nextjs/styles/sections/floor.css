@@ -1,0 +1,16 @@
+/* section:floor: from the HTML version's <style data-8b-part="section:floor"> block */
+@layer template.sections {
+#floor { position: relative; background-color: var(--color-4); color: var(--color-7); padding: var(--space-2) 0; overflow: clip; }
+#floor :focus-visible { outline-color: var(--color-7); }
+#floor .fl-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 24px; align-items: center; }
+#floor .fl-photo { grid-column: 1 / span 7; aspect-ratio: 3 / 2.1; }
+#floor .fl-text { grid-column: 8 / span 5; display: grid; gap: 24px; }
+#floor .fl-facts { display: grid; gap: 0; border-top: 2px solid var(--color-7); }
+#floor .fl-facts li { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 14px 0; border-bottom: 2px solid var(--color-7); }
+#floor .fl-facts .m-text-6 { font-size: 1.25rem; }
+#floor .fl-facts .m-text { font-size: 1rem; line-height: 1.45; }
+#floor .m-stripes { width: min(260px, 60%); }
+@media (max-width: 899px) {
+  #floor .fl-photo, #floor .fl-text { grid-column: 1 / -1; }
+}
+}

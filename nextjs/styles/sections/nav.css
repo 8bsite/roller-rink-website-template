@@ -1,0 +1,22 @@
+/* section:nav: from the HTML version's <style data-8b-part="section:nav"> block */
+@layer template.sections {
+#nav { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: 28px; padding: 14px var(--space-1); color: var(--color-3); transition: transform .45s cubic-bezier(.3,.6,.3,1), background-color .35s ease; }
+#nav.is-solid { background-color: var(--color-7); }
+#nav.is-hidden { transform: translateY(-110%); }
+#nav .nav__logo { display: inline-flex; align-items: center; gap: 12px; margin-right: auto; text-decoration: none; }
+#nav .nav__mark { display: block; width: 34px; height: 26px; transform: skewX(-30deg); }
+#nav .nav__name { font-family: var(--font-1); font-size: 1.5rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+#nav .nav__links { display: flex; gap: 26px; }
+#nav .nav__toggle { display: none; }
+@media (max-width: 899px) {
+  #nav .nav__links, #nav .nav__cta { display: none; }
+  #nav .nav__toggle { display: inline-grid; }
+}
+#nav .menu { position: fixed; inset: 0; z-index: 60; display: grid; align-content: start; gap: 32px; padding: 14px var(--space-1) 40px; background-color: var(--color-2); color: var(--color-3); overflow-y: auto; }
+#nav .menu[hidden] { display: none; }
+#nav .menu__top { display: flex; justify-content: space-between; align-items: center; }
+#nav .menu__name { font-family: var(--font-1); font-size: 1.5rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+#nav .menu__links { display: grid; gap: 6px; padding-top: 24px; }
+#nav .menu__links .m-link-2 { font-family: var(--font-1); font-size: 2.6rem; font-weight: 800; letter-spacing: -0.02em; }
+#nav .menu__links li:nth-child(1) a { color: var(--color-4); }
+}

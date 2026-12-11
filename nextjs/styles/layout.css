@@ -1,0 +1,5 @@
+/* layout: from the HTML version's <style data-8b-part="layout"> block */
+@layer template.layout {
+.l-wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: var(--space-1); }
+.l-grain { background-image: radial-gradient(color-mix(in srgb, var(--color-3) 9%, transparent) 0.8px, transparent 1.4px); background-size: 6px 6px; }
+}
