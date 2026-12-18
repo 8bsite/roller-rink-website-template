@@ -22,7 +22,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 - The seasons track is measured from its width, so any number of years works, but each item keeps the year, title, text and photo order.
 - Colours and fonts are variables in `:root` (`data-8b-part="tokens"`): `--color-1` #0b5f7f (teal ground of the lessons and booth sections, the Saturday session row and the teal wheel in the rental rows), `--color-2` #3b2e47 (aubergine ground of the first screen, phone menu, rental and contact sections), `--color-3` #f3e6cf (cream text, photo frames, rules, outlines and the cream bars between stripes), `--color-4` #f5a524 (yellow ground of the floor and questions sections, primary buttons, the first session row and the footer wordmark), `--color-5` #ee5a2a (orange ground of the seasons section, button hover, the second session row and the map route), `--color-6` #b8301a (red in the stripes, the red wheel, the third lesson step and the largest party panel), `--color-7` #271e30 (ink page ground for sessions, parties and footer, and dark text on the yellow and orange sections); body text needs 4.5:1 contrast.
 - With reduced motion the page must read in full.
-- Keep the header comment and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
+- Keep the header comment (its copyright notice is the one condition of the MIT license) and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
 
 ## Replace
 - `data-8b-placeholder` (og-image, favicon, email, form, phone, social): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).
